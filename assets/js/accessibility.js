@@ -24,7 +24,7 @@
       locale: document.documentElement.lang || 'pt-BR',
       uiLocale: uiLocaleFromDocument(),
       storageKey: 'portfolio-accessibility',
-      accentColor: '#5cd1ff',
+      accentColor: window.portfolioConfig?.theme?.colors?.accent || '#7560cf',
       license: {
         endpoint: `${WIDGET_ORIGIN}/api/license`,
         siteId: 'portfolio-production'

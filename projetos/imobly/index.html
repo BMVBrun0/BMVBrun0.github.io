@@ -15,18 +15,18 @@
   <meta property="og:image" content="https://bmvbrun0.github.io/assets/img/portfolio/imobly.webp">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Mazetto Imobiliária","description":"Plataforma imobiliária responsiva para catálogo, mapa, simulador de financiamento, corretores, captação de imóveis e gestão de leads em um painel administrativo completo.","url":"https://bmvbrun0.github.io/projetos/imobly/","image":"https://bmvbrun0.github.io/assets/img/portfolio/imobly.webp","keywords":["Produtos","Next.js 16","React 19 + TypeScript","PostgreSQL / Neon","Drizzle ORM","Leaflet + Vercel Blob"]}</script>
-  <link rel="icon" href="favicon.ico">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="assets/css/main.css">
-  <link rel="stylesheet" href="assets/css/interface.css">
-  <link rel="stylesheet" href="assets/css/project-page.css">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261129-4">
+  <link rel="stylesheet" href="assets/css/interface.css?v=20261129-4">
+  <link rel="stylesheet" href="assets/css/project-page.css?v=20261129-4">
 </head>
 <body class="project-page">
   <a class="skip-link" href="projetos/imobly/#main-content">Pular para o conteúdo</a>
   <header class="site-header" id="topo">
     <div class="container header-shell">
       <a href="./" class="brand" aria-label="Bruno Getten Triches">
-        <img class="brand-logo" data-page-logo src="assets/img/brand/logo-bm-white.webp" alt="" width="132" height="88">
+        <img class="brand-logo" data-page-logo src="assets/img/brand/logo-light.svg" alt="Bruno Getten Triches — Full Stack &amp; Mobile Developer" width="132" height="88">
       </a>
       <div class="header-actions">
         <select data-language aria-label="Idioma">
@@ -48,59 +48,87 @@
   </header>
   <main class="container project-main" id="main-content" tabindex="-1" data-project="imobly">
 
-      <a class="project-back" href="biblioteca/"><i class="bi bi-arrow-left-circle-fill" aria-hidden="true"></i> Voltar à biblioteca</a>
-      <div class="project-heading">
-        <div>
+      <a class="project-back" href="biblioteca/"><i class="bi bi-grid" aria-hidden="true"></i> Voltar à biblioteca</a>
+      <header class="project-heading">
+        <div class="project-heading-copy">
+          <span class="project-category">Produtos</span>
           <h1>Mazetto Imobiliária</h1>
           <p>Plataforma imobiliária responsiva para catálogo, mapa, simulador de financiamento, corretores, captação de imóveis e gestão de leads em um painel administrativo completo.</p>
           <ul class="project-stack"><li>Next.js 16</li><li>React 19 + TypeScript</li><li>PostgreSQL / Neon</li><li>Drizzle ORM</li><li>Leaflet + Vercel Blob</li></ul>
-          <a class="project-visit" href="https://imobly-black.vercel.app/" data-track="project_external_click" data-content-id="imobly">Acessar projeto <i class="bi bi-arrow-up-right-circle-fill" aria-hidden="true"></i></a>
+          <div class="project-actions"><a class="project-visit" href="https://imobly-black.vercel.app/" data-track="project_external_click" data-content-id="imobly"><i class="bi bi-window" aria-hidden="true"></i> Acessar projeto</a></div>
         </div>
         <a class="project-cover" href="assets/img/portfolio/imobly.webp" data-gallery-index="0" aria-label="Abrir imagem 1">
-        <img src="assets/img/portfolio/imobly.webp" alt="" decoding="async">
+        <img src="assets/img/portfolio/imobly.webp" alt="Mazetto Imobiliária — Imagem 1" decoding="async">
+        <span class="project-cover-hint"><i class="bi bi-zoom-in" aria-hidden="true"></i> Ampliar imagem</span>
       </a>
-      </div>
+      </header>
       <nav class="project-sections" aria-label="Seções do projeto">
         <a href="projetos/imobly/#overview"><i class="bi bi-file-earmark-text-fill" aria-hidden="true"></i> Visão geral</a><a href="projetos/imobly/#images"><i class="bi bi-image-fill" aria-hidden="true"></i> Imagens</a><a href="projetos/imobly/#technical"><i class="bi bi-gear-fill" aria-hidden="true"></i> Técnico</a>
       </nav>
-      <section class="project-section" aria-labelledby="overview">
+      <section class="project-section project-overview" aria-labelledby="overview">
         <h2 id="overview">Visão geral</h2>
+        <div class="project-section-copy">
         <p>Mazetto Imobiliária reúne a experiência pública de descoberta de imóveis e a operação diária da imobiliária em uma única aplicação. O visitante pesquisa venda ou locação, combina filtros, navega pelo mapa, abre a ficha completa do imóvel, simula financiamento e entra em contato com o corretor responsável. A operação administrativa mantém imóveis, imagens, corretores, tipos, características, configurações da marca, usuários e leads, enquanto eventos de navegação ajudam a medir interesse e canais de conversão.</p>
-        <h3>Funcionalidades para o usuário</h3><ul><li>Catálogo de imóveis com busca por finalidade, tipo, bairro, faixa de preço, quartos, vagas e código</li><li>Mapa interativo com imóveis georreferenciados e controle de privacidade para ocultar a localização exata</li><li>Ficha completa com galeria, valores, áreas, comodidades, vídeo, tour virtual, mapa e compartilhamento</li><li>Simulador de financiamento com sistemas SAC e Price, entrada, prazo e taxa anual configuráveis</li><li>Perfis de corretores com contatos, CRECI e geração de cartão vCard para salvar no celular</li><li>Contato contextual por WhatsApp, telefone, e-mail e formulário, com responsável e mensagem por imóvel</li><li>Fluxo público para proprietários enviarem imóveis para avaliação e captação</li><li>Painel administrativo para imóveis, corretores, cadastros auxiliares, identidade do site, usuários e atendimento de leads</li><li>Eventos de visualização, compartilhamento, mapa e canais de contato para acompanhar interesse nos imóveis</li><li>Experiência responsiva com catálogo, navegação e menu adaptados para desktop e mobile</li></ul>
-        
+        <h3>Funcionalidades para o usuário</h3><ul class="project-features"><li>Catálogo de imóveis com busca por finalidade, tipo, bairro, faixa de preço, quartos, vagas e código</li><li>Mapa interativo com imóveis georreferenciados e controle de privacidade para ocultar a localização exata</li><li>Ficha completa com galeria, valores, áreas, comodidades, vídeo, tour virtual, mapa e compartilhamento</li><li>Simulador de financiamento com sistemas SAC e Price, entrada, prazo e taxa anual configuráveis</li><li>Perfis de corretores com contatos, CRECI e geração de cartão vCard para salvar no celular</li><li>Contato contextual por WhatsApp, telefone, e-mail e formulário, com responsável e mensagem por imóvel</li><li>Fluxo público para proprietários enviarem imóveis para avaliação e captação</li><li>Painel administrativo para imóveis, corretores, cadastros auxiliares, identidade do site, usuários e atendimento de leads</li><li>Eventos de visualização, compartilhamento, mapa e canais de contato para acompanhar interesse nos imóveis</li><li>Experiência responsiva com catálogo, navegação e menu adaptados para desktop e mobile</li></ul>
+
+        </div>
       </section>
       <section class="project-section" aria-labelledby="images">
         <h2 id="images">Imagens</h2>
-        <div class="project-screenshots"><a class="project-shot" href="assets/img/portfolio/imobly.webp" data-gallery-index="0" aria-label="Abrir imagem 1">
-        <img src="assets/img/portfolio/imobly.webp" alt="" decoding="async">
+        <div class="project-gallery" role="region" aria-label="Imagens" aria-roledescription="carrossel">
+          <div class="project-gallery-toolbar">
+            <p>Explore as telas do projeto. Clique na imagem para ampliar.</p>
+            <div class="project-gallery-controls">
+              <button type="button" data-gallery-prev aria-label="Imagem anterior" aria-controls="project-screenshots" hidden><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+              <span data-gallery-count role="status" aria-live="polite" aria-atomic="true">Imagem 1 / 12</span>
+              <button type="button" data-gallery-next aria-label="Próxima imagem" aria-controls="project-screenshots" hidden><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            </div>
+          </div>
+          <div class="project-screenshots" id="project-screenshots" tabindex="0" aria-label="Galeria de imagens. Use as setas do teclado para navegar."><a class="project-shot" href="assets/img/portfolio/imobly.webp" data-gallery-index="0" aria-label="Abrir imagem 1">
+        <img src="assets/img/portfolio/imobly.webp" alt="Mazetto Imobiliária — Imagem 1" decoding="async">
+
       </a><a class="project-shot" href="assets/img/portfolio/imobly/imobly_01.webp" data-gallery-index="1" aria-label="Abrir imagem 2">
-        <img src="assets/img/portfolio/imobly/imobly_01.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/imobly/imobly_01.webp" alt="Mazetto Imobiliária — Imagem 2" decoding="async" loading="lazy">
+
       </a><a class="project-shot" href="assets/img/portfolio/imobly/imobly_02.webp" data-gallery-index="2" aria-label="Abrir imagem 3">
-        <img src="assets/img/portfolio/imobly/imobly_02.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/imobly/imobly_02.webp" alt="Mazetto Imobiliária — Imagem 3" decoding="async" loading="lazy">
+
       </a><a class="project-shot" href="assets/img/portfolio/imobly/imobly_03.webp" data-gallery-index="3" aria-label="Abrir imagem 4">
-        <img src="assets/img/portfolio/imobly/imobly_03.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/imobly/imobly_03.webp" alt="Mazetto Imobiliária — Imagem 4" decoding="async" loading="lazy">
+
       </a><a class="project-shot" href="assets/img/portfolio/imobly/imobly_04.webp" data-gallery-index="4" aria-label="Abrir imagem 5">
-        <img src="assets/img/portfolio/imobly/imobly_04.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/imobly/imobly_04.webp" alt="Mazetto Imobiliária — Imagem 5" decoding="async" loading="lazy">
+
       </a><a class="project-shot" href="assets/img/portfolio/imobly/imobly_05.webp" data-gallery-index="5" aria-label="Abrir imagem 6">
-        <img src="assets/img/portfolio/imobly/imobly_05.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/imobly/imobly_05.webp" alt="Mazetto Imobiliária — Imagem 6" decoding="async" loading="lazy">
+
       </a><a class="project-shot" href="assets/img/portfolio/imobly/imobly_06.webp" data-gallery-index="6" aria-label="Abrir imagem 7">
-        <img src="assets/img/portfolio/imobly/imobly_06.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/imobly/imobly_06.webp" alt="Mazetto Imobiliária — Imagem 7" decoding="async" loading="lazy">
+
       </a><a class="project-shot" href="assets/img/portfolio/imobly/imobly_07.webp" data-gallery-index="7" aria-label="Abrir imagem 8">
-        <img src="assets/img/portfolio/imobly/imobly_07.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/imobly/imobly_07.webp" alt="Mazetto Imobiliária — Imagem 8" decoding="async" loading="lazy">
+
       </a><a class="project-shot" href="assets/img/portfolio/imobly/imobly_08.webp" data-gallery-index="8" aria-label="Abrir imagem 9">
-        <img src="assets/img/portfolio/imobly/imobly_08.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/imobly/imobly_08.webp" alt="Mazetto Imobiliária — Imagem 9" decoding="async" loading="lazy">
+
       </a><a class="project-shot" href="assets/img/portfolio/imobly/imobly_09.webp" data-gallery-index="9" aria-label="Abrir imagem 10">
-        <img src="assets/img/portfolio/imobly/imobly_09.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/imobly/imobly_09.webp" alt="Mazetto Imobiliária — Imagem 10" decoding="async" loading="lazy">
+
       </a><a class="project-shot" href="assets/img/portfolio/imobly/imobly_10.webp" data-gallery-index="10" aria-label="Abrir imagem 11">
-        <img src="assets/img/portfolio/imobly/imobly_10.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/imobly/imobly_10.webp" alt="Mazetto Imobiliária — Imagem 11" decoding="async" loading="lazy">
+
       </a><a class="project-shot" href="assets/img/portfolio/imobly/imobly_11.webp" data-gallery-index="11" aria-label="Abrir imagem 12">
-        <img src="assets/img/portfolio/imobly/imobly_11.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/imobly/imobly_11.webp" alt="Mazetto Imobiliária — Imagem 12" decoding="async" loading="lazy">
+
       </a></div>
+          <div class="project-thumbnails" aria-label="Selecionar imagem" hidden><button type="button" data-gallery-select="0" aria-label="Imagem 1" aria-controls="project-screenshots" aria-current="true"><img src="assets/img/portfolio/imobly.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="1" aria-label="Imagem 2" aria-controls="project-screenshots"><img src="assets/img/portfolio/imobly/imobly_01.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="2" aria-label="Imagem 3" aria-controls="project-screenshots"><img src="assets/img/portfolio/imobly/imobly_02.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="3" aria-label="Imagem 4" aria-controls="project-screenshots"><img src="assets/img/portfolio/imobly/imobly_03.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="4" aria-label="Imagem 5" aria-controls="project-screenshots"><img src="assets/img/portfolio/imobly/imobly_04.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="5" aria-label="Imagem 6" aria-controls="project-screenshots"><img src="assets/img/portfolio/imobly/imobly_05.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="6" aria-label="Imagem 7" aria-controls="project-screenshots"><img src="assets/img/portfolio/imobly/imobly_06.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="7" aria-label="Imagem 8" aria-controls="project-screenshots"><img src="assets/img/portfolio/imobly/imobly_07.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="8" aria-label="Imagem 9" aria-controls="project-screenshots"><img src="assets/img/portfolio/imobly/imobly_08.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="9" aria-label="Imagem 10" aria-controls="project-screenshots"><img src="assets/img/portfolio/imobly/imobly_09.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="10" aria-label="Imagem 11" aria-controls="project-screenshots"><img src="assets/img/portfolio/imobly/imobly_10.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="11" aria-label="Imagem 12" aria-controls="project-screenshots"><img src="assets/img/portfolio/imobly/imobly_11.webp" alt="" loading="lazy" decoding="async"></button></div>
+        </div>
       </section>
-      <section class="project-section" aria-labelledby="technical">
+      <section class="project-section project-technical" aria-labelledby="technical">
         <h2 id="technical">Técnico</h2>
-        <h3>Decisões de arquitetura</h3><dl><dt>Arquitetura</dt><dd>Next.js 16 com App Router, React Server Components e Server Actions concentram páginas públicas, painel administrativo e endpoints internos na mesma aplicação TypeScript.</dd><dt>Persistência</dt><dd>PostgreSQL hospedado no Neon é modelado com Drizzle ORM para imóveis, imagens, tipos, características, corretores, leads, configurações, sessões, eventos e auditoria.</dd><dt>Catálogo e cache</dt><dd>Consultas do catálogo hidratam relações de imagens, características e corretores e usam cache/tag invalidation do Next.js para manter páginas rápidas sem perder consistência após mudanças administrativas.</dd><dt>Mapa e privacidade</dt><dd>Leaflet renderiza a exploração geográfica. Quando o endereço exato não é público, a aplicação reduz a precisão das coordenadas e evita expor marcador e direções precisas.</dd><dt>Financiamento</dt><dd>O simulador implementa cálculos SAC e Price a partir da taxa efetiva anual, prazo, entrada e valor do imóvel; os helpers matemáticos possuem testes automatizados com cenários de referência.</dd><dt>Mídia</dt><dd>Fotos e assets administráveis podem usar Vercel Blob privado, com upload no servidor e rota de leitura controlada para não expor credenciais do storage ao navegador.</dd><dt>Autenticação</dt><dd>Senhas administrativas usam scrypt com salt; sessões usam tokens aleatórios armazenados como hash SHA-256 e cookies HttpOnly, SameSite e Secure em produção.</dd><dt>Operação administrativa</dt><dd>O painel registra auditoria de alterações, permite administrar acessos e suporta impersonação controlada para suporte sem compartilhar credenciais.</dd><dt>Leads e atribuição</dt><dd>Consultas e propostas de captação possuem estados de atendimento, enquanto eventos registram visualizações, compartilhamentos, abertura do mapa e cliques nos canais de contato.</dd><dt>Entrega</dt><dd>A aplicação está preparada para Vercel com Node.js 24, Neon, Vercel Blob, migrations e seed versionados, além de health check, sitemap e robots.</dd></dl>
-        <h3>Tecnologias utilizadas</h3><dl><dt>Next.js 16</dt><dd>App Router, renderização server-side, Server Actions, rotas de API, cache e metadata da aplicação.</dd><dt>React 19 + TypeScript</dt><dd>Interface responsiva e componentes tipados para catálogo, mapas, formulários e administração.</dd><dt>PostgreSQL / Neon</dt><dd>Banco relacional remoto para catálogo, corretores, leads, configurações, eventos e sessões.</dd><dt>Drizzle ORM</dt><dd>Schema tipado, relações, queries e migrations versionadas sobre PostgreSQL.</dd><dt>Leaflet</dt><dd>Mapas interativos do catálogo e das páginas de imóveis com georreferenciamento.</dd><dt>Vercel Blob</dt><dd>Armazenamento de mídia administrável com suporte a objetos privados e leitura mediada pelo servidor.</dd><dt>Zod</dt><dd>Validação de dados nos fluxos de entrada e integração da aplicação.</dd><dt>Node.js Crypto</dt><dd>scrypt, tokens aleatórios e hashes de sessão para autenticação administrativa.</dd><dt>Vitest</dt><dd>Testes dos cálculos de financiamento, geração de contato e helpers de formatação.</dd></dl>
+        <p class="project-section-intro">Tecnologias, decisões de arquitetura e escolhas de implementação reunidas em uma única leitura.</p>
+        <h3>Decisões de arquitetura</h3><dl class="project-specs"><dt>Arquitetura</dt><dd>Next.js 16 com App Router, React Server Components e Server Actions concentram páginas públicas, painel administrativo e endpoints internos na mesma aplicação TypeScript.</dd><dt>Persistência</dt><dd>PostgreSQL hospedado no Neon é modelado com Drizzle ORM para imóveis, imagens, tipos, características, corretores, leads, configurações, sessões, eventos e auditoria.</dd><dt>Catálogo e cache</dt><dd>Consultas do catálogo hidratam relações de imagens, características e corretores e usam cache/tag invalidation do Next.js para manter páginas rápidas sem perder consistência após mudanças administrativas.</dd><dt>Mapa e privacidade</dt><dd>Leaflet renderiza a exploração geográfica. Quando o endereço exato não é público, a aplicação reduz a precisão das coordenadas e evita expor marcador e direções precisas.</dd><dt>Financiamento</dt><dd>O simulador implementa cálculos SAC e Price a partir da taxa efetiva anual, prazo, entrada e valor do imóvel; os helpers matemáticos possuem testes automatizados com cenários de referência.</dd><dt>Mídia</dt><dd>Fotos e assets administráveis podem usar Vercel Blob privado, com upload no servidor e rota de leitura controlada para não expor credenciais do storage ao navegador.</dd><dt>Autenticação</dt><dd>Senhas administrativas usam scrypt com salt; sessões usam tokens aleatórios armazenados como hash SHA-256 e cookies HttpOnly, SameSite e Secure em produção.</dd><dt>Operação administrativa</dt><dd>O painel registra auditoria de alterações, permite administrar acessos e suporta impersonação controlada para suporte sem compartilhar credenciais.</dd><dt>Leads e atribuição</dt><dd>Consultas e propostas de captação possuem estados de atendimento, enquanto eventos registram visualizações, compartilhamentos, abertura do mapa e cliques nos canais de contato.</dd><dt>Entrega</dt><dd>A aplicação está preparada para Vercel com Node.js 24, Neon, Vercel Blob, migrations e seed versionados, além de health check, sitemap e robots.</dd></dl>
+        <h3>Tecnologias utilizadas</h3><dl class="project-technologies"><dt>Next.js 16</dt><dd>App Router, renderização server-side, Server Actions, rotas de API, cache e metadata da aplicação.</dd><dt>React 19 + TypeScript</dt><dd>Interface responsiva e componentes tipados para catálogo, mapas, formulários e administração.</dd><dt>PostgreSQL / Neon</dt><dd>Banco relacional remoto para catálogo, corretores, leads, configurações, eventos e sessões.</dd><dt>Drizzle ORM</dt><dd>Schema tipado, relações, queries e migrations versionadas sobre PostgreSQL.</dd><dt>Leaflet</dt><dd>Mapas interativos do catálogo e das páginas de imóveis com georreferenciamento.</dd><dt>Vercel Blob</dt><dd>Armazenamento de mídia administrável com suporte a objetos privados e leitura mediada pelo servidor.</dd><dt>Zod</dt><dd>Validação de dados nos fluxos de entrada e integração da aplicação.</dd><dt>Node.js Crypto</dt><dd>scrypt, tokens aleatórios e hashes de sessão para autenticação administrativa.</dd><dt>Vitest</dt><dd>Testes dos cálculos de financiamento, geração de contato e helpers de formatação.</dd></dl>
       </section>
       <dialog class="photo-viewer" aria-label="Imagens">
         <div class="photo-toolbar">
@@ -118,13 +146,14 @@
         <div class="photo-stage"><img alt=""><p hidden role="status">Imagem indisponível</p></div>
       </dialog>
   </main>
-  <script defer src="assets/js/data.js"></script>
-  <script defer src="assets/js/analytics.js"></script>
-  <script defer src="assets/js/navigation.js"></script>
-  <script defer src="assets/js/project-deeplinks.js"></script>
-  <script defer src="assets/js/project-content.js"></script>
-  <script defer src="assets/js/pages-common.js"></script>
-  <script defer src="assets/js/project-page.js"></script>
-  <script defer src="assets/js/accessibility.js"></script>
+  <script defer src="assets/js/background.js?v=20261129-4"></script>
+  <script defer src="assets/js/data.js?v=20261129-4"></script>
+  <script defer src="assets/js/analytics.js?v=20261129-4"></script>
+  <script defer src="assets/js/navigation.js?v=20261129-4"></script>
+  <script defer src="assets/js/project-deeplinks.js?v=20261129-4"></script>
+  <script defer src="assets/js/project-content.js?v=20261129-4"></script>
+  <script defer src="assets/js/pages-common.js?v=20261129-4"></script>
+  <script defer src="assets/js/project-page.js?v=20261129-4"></script>
+  <script defer src="assets/js/accessibility.js?v=20261129-4"></script>
 </body>
 </html>

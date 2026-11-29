@@ -2501,7 +2501,13 @@
     "back": "Back to library",
     "open": "Open image",
     "zoom": "Actual size",
-    "original": "Original image"
+    "original": "Original image",
+    "image": "Image",
+    "enlarge": "Enlarge image",
+    "carousel": "carousel",
+    "galleryHint": "Explore the project screens. Click an image to enlarge.",
+    "galleryNavigation": "Image gallery. Use the arrow keys to navigate.",
+    "chooseImage": "Select image"
   },
   "library": {
     "eyebrow": "PROFILE ARCHIVE · BUILD 2026",

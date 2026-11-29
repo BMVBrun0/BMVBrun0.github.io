@@ -15,18 +15,18 @@
   <meta property="og:image" content="https://bmvbrun0.github.io/assets/img/portfolio/radar_publico.webp">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Radar Público · Busca e Inteligência de Editais","description":"Plataforma web para encontrar e acompanhar editais e contratações públicas brasileiras com pesquisa contextual, filtros avançados, recomendações por perfil empresarial, alertas e acesso direto às fontes e documentos oficiais.","url":"https://bmvbrun0.github.io/projetos/radar-publico/","image":"https://bmvbrun0.github.io/assets/img/portfolio/radar_publico.webp","keywords":["Produtos",".NET 10","React + TypeScript","PostgreSQL","PNCP / Compras.gov.br","Docker"]}</script>
-  <link rel="icon" href="favicon.ico">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="assets/css/main.css">
-  <link rel="stylesheet" href="assets/css/interface.css">
-  <link rel="stylesheet" href="assets/css/project-page.css">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261129-4">
+  <link rel="stylesheet" href="assets/css/interface.css?v=20261129-4">
+  <link rel="stylesheet" href="assets/css/project-page.css?v=20261129-4">
 </head>
 <body class="project-page">
   <a class="skip-link" href="projetos/radar-publico/#main-content">Pular para o conteúdo</a>
   <header class="site-header" id="topo">
     <div class="container header-shell">
       <a href="./" class="brand" aria-label="Bruno Getten Triches">
-        <img class="brand-logo" data-page-logo src="assets/img/brand/logo-bm-white.webp" alt="" width="132" height="88">
+        <img class="brand-logo" data-page-logo src="assets/img/brand/logo-light.svg" alt="Bruno Getten Triches — Full Stack &amp; Mobile Developer" width="132" height="88">
       </a>
       <div class="header-actions">
         <select data-language aria-label="Idioma">
@@ -48,57 +48,84 @@
   </header>
   <main class="container project-main" id="main-content" tabindex="-1" data-project="radar-publico">
 
-      <a class="project-back" href="biblioteca/"><i class="bi bi-arrow-left-circle-fill" aria-hidden="true"></i> Voltar à biblioteca</a>
-      <div class="project-heading">
-        <div>
+      <a class="project-back" href="biblioteca/"><i class="bi bi-grid" aria-hidden="true"></i> Voltar à biblioteca</a>
+      <header class="project-heading">
+        <div class="project-heading-copy">
+          <span class="project-category">Produtos</span>
           <h1>Radar Público · Busca e Inteligência de Editais</h1>
           <p>Plataforma web para encontrar e acompanhar editais e contratações públicas brasileiras com pesquisa contextual, filtros avançados, recomendações por perfil empresarial, alertas e acesso direto às fontes e documentos oficiais.</p>
           <ul class="project-stack"><li>.NET 10</li><li>React + TypeScript</li><li>PostgreSQL</li><li>PNCP / Compras.gov.br</li><li>Docker</li></ul>
-          
+
         </div>
         <a class="project-cover" href="assets/img/portfolio/radar_publico.webp" data-gallery-index="0" aria-label="Abrir imagem 1">
-        <img src="assets/img/portfolio/radar_publico.webp" alt="" decoding="async">
+        <img src="assets/img/portfolio/radar_publico.webp" alt="Radar Público · Busca e Inteligência de Editais — Imagem 1" decoding="async">
+        <span class="project-cover-hint"><i class="bi bi-zoom-in" aria-hidden="true"></i> Ampliar imagem</span>
       </a>
-      </div>
+      </header>
       <nav class="project-sections" aria-label="Seções do projeto">
         <a href="projetos/radar-publico/#overview"><i class="bi bi-file-earmark-text-fill" aria-hidden="true"></i> Visão geral</a><a href="projetos/radar-publico/#images"><i class="bi bi-image-fill" aria-hidden="true"></i> Imagens</a><a href="projetos/radar-publico/#technical"><i class="bi bi-gear-fill" aria-hidden="true"></i> Técnico</a>
       </nav>
-      <section class="project-section" aria-labelledby="overview">
+      <section class="project-section project-overview" aria-labelledby="overview">
         <h2 id="overview">Visão geral</h2>
+        <div class="project-section-copy">
         <p>Radar Público centraliza oportunidades reais publicadas em fontes oficiais e transforma a procura por editais em um fluxo mais simples para empresas e profissionais que não querem navegar portal por portal. A pesquisa aceita termos do dia a dia e combina palavras, contexto e assuntos relacionados para encontrar oportunidades mais úteis — por exemplo, uma busca por “jogos educacionais” pode considerar jogos pedagógicos, softwares de aprendizagem, plataformas web educacionais e equipamentos voltados ao ensino, sem misturar resultados sem relação com o objetivo pesquisado. A consulta pública funciona sem cadastro. Ao criar uma conta e configurar a empresa, o usuário pode salvar filtros, receber avisos de novas oportunidades, acompanhar alterações, organizar editais em um pipeline e receber uma indicação de aderência explicada por critérios como área de atuação, região, faixa de valor e requisitos. Cada oportunidade concentra identificadores, órgão, situação, valores, datas, itens, documentos e links para os sistemas oficiais, mantendo a fonte governamental como referência.</p>
-        <h3>Funcionalidades para o usuário</h3><ul><li>Pesquisa pública sem necessidade de conta, com consulta por objeto, órgão, itens, localização, valores, datas e outros dados do edital</li><li>Busca contextual que amplia termos relacionados e combina intenções para melhorar relevância sem depender apenas de correspondência literal de palavras</li><li>Filtros avançados com seleção múltipla para UF, município, órgão, modalidade, situação e fonte, além de faixas de valor e períodos</li><li>Resultados ordenados por relevância e apresentados com identificadores oficiais, órgão, localização, valor estimado, prazos, modalidade e situação</li><li>Detalhe completo da oportunidade com número da contratação, processo, objeto, itens, valores, datas, unidade responsável, documentos e histórico de alterações quando disponível</li><li>Links diretos para o PNCP, sistema de origem e processo eletrônico quando a fonte oficial disponibiliza esses endereços</li><li>Perfil empresarial com capacidades, regiões de interesse, faixa de valor e requisitos para gerar recomendações e uma aderência explicável por oportunidade</li><li>Buscas salvas com avisos quando novas contratações compatíveis aparecem ou quando oportunidades acompanhadas recebem mudanças relevantes</li><li>Acompanhamento comercial com pipeline, responsáveis, notas, tarefas, decisão e valor planejado para transformar uma oportunidade encontrada em processo interno</li><li>Interface responsiva para desktop e mobile, com pesquisa, filtros, cadastro, notificações, acompanhamento e gerenciamento da empresa no mesmo produto</li></ul>
-        
+        <h3>Funcionalidades para o usuário</h3><ul class="project-features"><li>Pesquisa pública sem necessidade de conta, com consulta por objeto, órgão, itens, localização, valores, datas e outros dados do edital</li><li>Busca contextual que amplia termos relacionados e combina intenções para melhorar relevância sem depender apenas de correspondência literal de palavras</li><li>Filtros avançados com seleção múltipla para UF, município, órgão, modalidade, situação e fonte, além de faixas de valor e períodos</li><li>Resultados ordenados por relevância e apresentados com identificadores oficiais, órgão, localização, valor estimado, prazos, modalidade e situação</li><li>Detalhe completo da oportunidade com número da contratação, processo, objeto, itens, valores, datas, unidade responsável, documentos e histórico de alterações quando disponível</li><li>Links diretos para o PNCP, sistema de origem e processo eletrônico quando a fonte oficial disponibiliza esses endereços</li><li>Perfil empresarial com capacidades, regiões de interesse, faixa de valor e requisitos para gerar recomendações e uma aderência explicável por oportunidade</li><li>Buscas salvas com avisos quando novas contratações compatíveis aparecem ou quando oportunidades acompanhadas recebem mudanças relevantes</li><li>Acompanhamento comercial com pipeline, responsáveis, notas, tarefas, decisão e valor planejado para transformar uma oportunidade encontrada em processo interno</li><li>Interface responsiva para desktop e mobile, com pesquisa, filtros, cadastro, notificações, acompanhamento e gerenciamento da empresa no mesmo produto</li></ul>
+
+        </div>
       </section>
       <section class="project-section" aria-labelledby="images">
         <h2 id="images">Imagens</h2>
-        <div class="project-screenshots"><a class="project-shot" href="assets/img/portfolio/radar_publico.webp" data-gallery-index="0" aria-label="Abrir imagem 1">
-        <img src="assets/img/portfolio/radar_publico.webp" alt="" decoding="async">
+        <div class="project-gallery" role="region" aria-label="Imagens" aria-roledescription="carrossel">
+          <div class="project-gallery-toolbar">
+            <p>Explore as telas do projeto. Clique na imagem para ampliar.</p>
+            <div class="project-gallery-controls">
+              <button type="button" data-gallery-prev aria-label="Imagem anterior" aria-controls="project-screenshots" hidden><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+              <span data-gallery-count role="status" aria-live="polite" aria-atomic="true">Imagem 1 / 11</span>
+              <button type="button" data-gallery-next aria-label="Próxima imagem" aria-controls="project-screenshots" hidden><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            </div>
+          </div>
+          <div class="project-screenshots" id="project-screenshots" tabindex="0" aria-label="Galeria de imagens. Use as setas do teclado para navegar."><a class="project-shot" href="assets/img/portfolio/radar_publico.webp" data-gallery-index="0" aria-label="Abrir imagem 1">
+        <img src="assets/img/portfolio/radar_publico.webp" alt="Radar Público · Busca e Inteligência de Editais — Imagem 1" decoding="async">
+
       </a><a class="project-shot" href="assets/img/portfolio/radar_publico/radar_publico_01.webp" data-gallery-index="1" aria-label="Abrir imagem 2">
-        <img src="assets/img/portfolio/radar_publico/radar_publico_01.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/radar_publico/radar_publico_01.webp" alt="Radar Público · Busca e Inteligência de Editais — Imagem 2" decoding="async" loading="lazy">
+
       </a><a class="project-shot" href="assets/img/portfolio/radar_publico/radar_publico_02.webp" data-gallery-index="2" aria-label="Abrir imagem 3">
-        <img src="assets/img/portfolio/radar_publico/radar_publico_02.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/radar_publico/radar_publico_02.webp" alt="Radar Público · Busca e Inteligência de Editais — Imagem 3" decoding="async" loading="lazy">
+
       </a><a class="project-shot" href="assets/img/portfolio/radar_publico/radar_publico_03.webp" data-gallery-index="3" aria-label="Abrir imagem 4">
-        <img src="assets/img/portfolio/radar_publico/radar_publico_03.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/radar_publico/radar_publico_03.webp" alt="Radar Público · Busca e Inteligência de Editais — Imagem 4" decoding="async" loading="lazy">
+
       </a><a class="project-shot" href="assets/img/portfolio/radar_publico/radar_publico_04.webp" data-gallery-index="4" aria-label="Abrir imagem 5">
-        <img src="assets/img/portfolio/radar_publico/radar_publico_04.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/radar_publico/radar_publico_04.webp" alt="Radar Público · Busca e Inteligência de Editais — Imagem 5" decoding="async" loading="lazy">
+
       </a><a class="project-shot" href="assets/img/portfolio/radar_publico/radar_publico_05.webp" data-gallery-index="5" aria-label="Abrir imagem 6">
-        <img src="assets/img/portfolio/radar_publico/radar_publico_05.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/radar_publico/radar_publico_05.webp" alt="Radar Público · Busca e Inteligência de Editais — Imagem 6" decoding="async" loading="lazy">
+
       </a><a class="project-shot" href="assets/img/portfolio/radar_publico/radar_publico_06.webp" data-gallery-index="6" aria-label="Abrir imagem 7">
-        <img src="assets/img/portfolio/radar_publico/radar_publico_06.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/radar_publico/radar_publico_06.webp" alt="Radar Público · Busca e Inteligência de Editais — Imagem 7" decoding="async" loading="lazy">
+
       </a><a class="project-shot" href="assets/img/portfolio/radar_publico/radar_publico_07.webp" data-gallery-index="7" aria-label="Abrir imagem 8">
-        <img src="assets/img/portfolio/radar_publico/radar_publico_07.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/radar_publico/radar_publico_07.webp" alt="Radar Público · Busca e Inteligência de Editais — Imagem 8" decoding="async" loading="lazy">
+
       </a><a class="project-shot" href="assets/img/portfolio/radar_publico/radar_publico_08.webp" data-gallery-index="8" aria-label="Abrir imagem 9">
-        <img src="assets/img/portfolio/radar_publico/radar_publico_08.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/radar_publico/radar_publico_08.webp" alt="Radar Público · Busca e Inteligência de Editais — Imagem 9" decoding="async" loading="lazy">
+
       </a><a class="project-shot" href="assets/img/portfolio/radar_publico/radar_publico_09.webp" data-gallery-index="9" aria-label="Abrir imagem 10">
-        <img src="assets/img/portfolio/radar_publico/radar_publico_09.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/radar_publico/radar_publico_09.webp" alt="Radar Público · Busca e Inteligência de Editais — Imagem 10" decoding="async" loading="lazy">
+
       </a><a class="project-shot" href="assets/img/portfolio/radar_publico/radar_publico_10.webp" data-gallery-index="10" aria-label="Abrir imagem 11">
-        <img src="assets/img/portfolio/radar_publico/radar_publico_10.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/radar_publico/radar_publico_10.webp" alt="Radar Público · Busca e Inteligência de Editais — Imagem 11" decoding="async" loading="lazy">
+
       </a></div>
+          <div class="project-thumbnails" aria-label="Selecionar imagem" hidden><button type="button" data-gallery-select="0" aria-label="Imagem 1" aria-controls="project-screenshots" aria-current="true"><img src="assets/img/portfolio/radar_publico.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="1" aria-label="Imagem 2" aria-controls="project-screenshots"><img src="assets/img/portfolio/radar_publico/radar_publico_01.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="2" aria-label="Imagem 3" aria-controls="project-screenshots"><img src="assets/img/portfolio/radar_publico/radar_publico_02.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="3" aria-label="Imagem 4" aria-controls="project-screenshots"><img src="assets/img/portfolio/radar_publico/radar_publico_03.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="4" aria-label="Imagem 5" aria-controls="project-screenshots"><img src="assets/img/portfolio/radar_publico/radar_publico_04.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="5" aria-label="Imagem 6" aria-controls="project-screenshots"><img src="assets/img/portfolio/radar_publico/radar_publico_05.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="6" aria-label="Imagem 7" aria-controls="project-screenshots"><img src="assets/img/portfolio/radar_publico/radar_publico_06.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="7" aria-label="Imagem 8" aria-controls="project-screenshots"><img src="assets/img/portfolio/radar_publico/radar_publico_07.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="8" aria-label="Imagem 9" aria-controls="project-screenshots"><img src="assets/img/portfolio/radar_publico/radar_publico_08.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="9" aria-label="Imagem 10" aria-controls="project-screenshots"><img src="assets/img/portfolio/radar_publico/radar_publico_09.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="10" aria-label="Imagem 11" aria-controls="project-screenshots"><img src="assets/img/portfolio/radar_publico/radar_publico_10.webp" alt="" loading="lazy" decoding="async"></button></div>
+        </div>
       </section>
-      <section class="project-section" aria-labelledby="technical">
+      <section class="project-section project-technical" aria-labelledby="technical">
         <h2 id="technical">Técnico</h2>
-        <h3>Decisões de arquitetura</h3><dl><dt>Arquitetura</dt><dd>Monólito modular em ASP.NET Core / .NET 10. Backend, autenticação, serviços em segundo plano e API ficam no mesmo host, enquanto React, TypeScript e Vite compõem a interface e são publicados como arquivos estáticos pelo próprio ASP.NET Core.</dd><dt>Fontes oficiais</dt><dd>A ingestão usa integrações públicas do PNCP e do Compras.gov.br atrás de uma abstração de fonte, preservando o caminho para incluir novos portais governamentais sem acoplar controllers e interface ao formato externo.</dd><dt>Pipeline de ingestão</dt><dd>Contratações são descobertas, preservadas primeiro como payload bruto em JSONB e depois normalizadas em órgãos, oportunidades, itens, documentos e alterações. Filas persistidas e HostedServices permitem retomar processamento e executar sincronizações incrementais.</dd><dt>Busca e relevância</dt><dd>PostgreSQL executa a pesquisa com Full Text Search em português, pg_trgm, unaccent e índices específicos. Uma camada determinística de intenção expande contextos e combina grupos de termos para melhorar precisão e recall sem transformar a busca em simples substring.</dd><dt>Recomendações</dt><dd>A aderência da empresa é calculada por regras auditáveis sobre capacidades, região, faixa de valor, requisitos e outros sinais do perfil. O score é acompanhado das razões que contribuíram positiva ou negativamente para o resultado.</dd><dt>Documentos</dt><dd>Metadados e URLs oficiais permanecem vinculados ao edital. Quando documentos são processados localmente, o sistema calcula SHA-256, mantém versões imutáveis por checksum e extrai texto de PDFs digitais com PdfPig, sinalizando documentos que exigem OCR.</dd><dt>Detecção de mudanças</dt><dd>Checksums e dados normalizados permitem identificar alterações de prazo, valor, situação, payload e documentos, registrando o histórico e alimentando notificações de oportunidades acompanhadas.</dd><dt>Contas e autorização</dt><dd>Usuários e empresas são armazenados no PostgreSQL do próprio Radar. A autenticação usa cookie same-origin e hash local de senha, com papéis owner, analyst e viewer e autorização vinculada à organização.</dd><dt>Automação</dt><dd>HostedServices cuidam da atualização de propostas abertas, sincronização incremental, processamento documental, alertas de prazo e reavaliação de buscas salvas sem depender de Redis, broker ou serviços pagos.</dd><dt>Execução</dt><dd>Docker Compose sobe aplicação e PostgreSQL em um fluxo reproduzível. O frontend é compilado durante o build e o runtime final não exige um servidor Node separado.</dd></dl>
-        <h3>Tecnologias utilizadas</h3><dl><dt>ASP.NET Core / .NET 10</dt><dd>Backend principal, endpoints, autenticação, autorização, HostedServices e coordenação dos fluxos de ingestão, busca e acompanhamento.</dd><dt>React + TypeScript + Vite</dt><dd>SPA responsiva para pesquisa pública, filtros, detalhes, cadastro, recomendações, notificações, pipeline e configuração da empresa.</dd><dt>PostgreSQL</dt><dd>Fonte de verdade para usuários, empresas, contratações, itens, documentos, histórico e filas, além do motor de Full Text Search e índices de similaridade.</dd><dt>Entity Framework Core + Npgsql</dt><dd>Mapeamento do domínio, migrations, persistência transacional e integração da aplicação .NET com PostgreSQL.</dd><dt>PNCP</dt><dd>Fonte governamental principal para descoberta e detalhamento de contratações, itens, documentos e links oficiais.</dd><dt>Compras.gov.br</dt><dd>Integração pública complementar utilizada na estratégia de cobertura de contratações governamentais.</dd><dt>PostgreSQL FTS + pg_trgm + unaccent</dt><dd>Recursos de busca textual, similaridade e normalização usados em conjunto com o motor contextual do Radar.</dd><dt>PdfPig</dt><dd>Extração local de texto de PDFs digitais para apoiar leitura estruturada, requisitos e versionamento documental.</dd><dt>ASP.NET Core Identity</dt><dd>Infraestrutura local de hash de senha, sessão por cookie e identidade dos usuários armazenados no próprio banco da aplicação.</dd><dt>Docker Compose</dt><dd>Ambiente reproduzível com aplicação e PostgreSQL, incluindo build do frontend, migrations e inicialização dos serviços internos.</dd></dl>
+        <p class="project-section-intro">Tecnologias, decisões de arquitetura e escolhas de implementação reunidas em uma única leitura.</p>
+        <h3>Decisões de arquitetura</h3><dl class="project-specs"><dt>Arquitetura</dt><dd>Monólito modular em ASP.NET Core / .NET 10. Backend, autenticação, serviços em segundo plano e API ficam no mesmo host, enquanto React, TypeScript e Vite compõem a interface e são publicados como arquivos estáticos pelo próprio ASP.NET Core.</dd><dt>Fontes oficiais</dt><dd>A ingestão usa integrações públicas do PNCP e do Compras.gov.br atrás de uma abstração de fonte, preservando o caminho para incluir novos portais governamentais sem acoplar controllers e interface ao formato externo.</dd><dt>Pipeline de ingestão</dt><dd>Contratações são descobertas, preservadas primeiro como payload bruto em JSONB e depois normalizadas em órgãos, oportunidades, itens, documentos e alterações. Filas persistidas e HostedServices permitem retomar processamento e executar sincronizações incrementais.</dd><dt>Busca e relevância</dt><dd>PostgreSQL executa a pesquisa com Full Text Search em português, pg_trgm, unaccent e índices específicos. Uma camada determinística de intenção expande contextos e combina grupos de termos para melhorar precisão e recall sem transformar a busca em simples substring.</dd><dt>Recomendações</dt><dd>A aderência da empresa é calculada por regras auditáveis sobre capacidades, região, faixa de valor, requisitos e outros sinais do perfil. O score é acompanhado das razões que contribuíram positiva ou negativamente para o resultado.</dd><dt>Documentos</dt><dd>Metadados e URLs oficiais permanecem vinculados ao edital. Quando documentos são processados localmente, o sistema calcula SHA-256, mantém versões imutáveis por checksum e extrai texto de PDFs digitais com PdfPig, sinalizando documentos que exigem OCR.</dd><dt>Detecção de mudanças</dt><dd>Checksums e dados normalizados permitem identificar alterações de prazo, valor, situação, payload e documentos, registrando o histórico e alimentando notificações de oportunidades acompanhadas.</dd><dt>Contas e autorização</dt><dd>Usuários e empresas são armazenados no PostgreSQL do próprio Radar. A autenticação usa cookie same-origin e hash local de senha, com papéis owner, analyst e viewer e autorização vinculada à organização.</dd><dt>Automação</dt><dd>HostedServices cuidam da atualização de propostas abertas, sincronização incremental, processamento documental, alertas de prazo e reavaliação de buscas salvas sem depender de Redis, broker ou serviços pagos.</dd><dt>Execução</dt><dd>Docker Compose sobe aplicação e PostgreSQL em um fluxo reproduzível. O frontend é compilado durante o build e o runtime final não exige um servidor Node separado.</dd></dl>
+        <h3>Tecnologias utilizadas</h3><dl class="project-technologies"><dt>ASP.NET Core / .NET 10</dt><dd>Backend principal, endpoints, autenticação, autorização, HostedServices e coordenação dos fluxos de ingestão, busca e acompanhamento.</dd><dt>React + TypeScript + Vite</dt><dd>SPA responsiva para pesquisa pública, filtros, detalhes, cadastro, recomendações, notificações, pipeline e configuração da empresa.</dd><dt>PostgreSQL</dt><dd>Fonte de verdade para usuários, empresas, contratações, itens, documentos, histórico e filas, além do motor de Full Text Search e índices de similaridade.</dd><dt>Entity Framework Core + Npgsql</dt><dd>Mapeamento do domínio, migrations, persistência transacional e integração da aplicação .NET com PostgreSQL.</dd><dt>PNCP</dt><dd>Fonte governamental principal para descoberta e detalhamento de contratações, itens, documentos e links oficiais.</dd><dt>Compras.gov.br</dt><dd>Integração pública complementar utilizada na estratégia de cobertura de contratações governamentais.</dd><dt>PostgreSQL FTS + pg_trgm + unaccent</dt><dd>Recursos de busca textual, similaridade e normalização usados em conjunto com o motor contextual do Radar.</dd><dt>PdfPig</dt><dd>Extração local de texto de PDFs digitais para apoiar leitura estruturada, requisitos e versionamento documental.</dd><dt>ASP.NET Core Identity</dt><dd>Infraestrutura local de hash de senha, sessão por cookie e identidade dos usuários armazenados no próprio banco da aplicação.</dd><dt>Docker Compose</dt><dd>Ambiente reproduzível com aplicação e PostgreSQL, incluindo build do frontend, migrations e inicialização dos serviços internos.</dd></dl>
       </section>
       <dialog class="photo-viewer" aria-label="Imagens">
         <div class="photo-toolbar">
@@ -116,13 +143,14 @@
         <div class="photo-stage"><img alt=""><p hidden role="status">Imagem indisponível</p></div>
       </dialog>
   </main>
-  <script defer src="assets/js/data.js"></script>
-  <script defer src="assets/js/analytics.js"></script>
-  <script defer src="assets/js/navigation.js"></script>
-  <script defer src="assets/js/project-deeplinks.js"></script>
-  <script defer src="assets/js/project-content.js"></script>
-  <script defer src="assets/js/pages-common.js"></script>
-  <script defer src="assets/js/project-page.js"></script>
-  <script defer src="assets/js/accessibility.js"></script>
+  <script defer src="assets/js/background.js?v=20261129-4"></script>
+  <script defer src="assets/js/data.js?v=20261129-4"></script>
+  <script defer src="assets/js/analytics.js?v=20261129-4"></script>
+  <script defer src="assets/js/navigation.js?v=20261129-4"></script>
+  <script defer src="assets/js/project-deeplinks.js?v=20261129-4"></script>
+  <script defer src="assets/js/project-content.js?v=20261129-4"></script>
+  <script defer src="assets/js/pages-common.js?v=20261129-4"></script>
+  <script defer src="assets/js/project-page.js?v=20261129-4"></script>
+  <script defer src="assets/js/accessibility.js?v=20261129-4"></script>
 </body>
 </html>

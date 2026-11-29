@@ -15,18 +15,18 @@
   <meta property="og:image" content="https://bmvbrun0.github.io/assets/img/portfolio/garimpei.webp">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Garimpei — curadoria de moda, listas e gestão de catálogo","description":"Plataforma de curadoria de moda e peças únicas com catálogo, favoritos, listas compartilháveis, avaliações, contato direto e painel administrativo orientado por interesse.","url":"https://bmvbrun0.github.io/projetos/garimpei/","image":"https://bmvbrun0.github.io/assets/img/portfolio/garimpei.webp","keywords":["Produtos","Next.js 16","React 19 + TypeScript","PostgreSQL / Neon","Drizzle ORM","Vercel Blob"]}</script>
-  <link rel="icon" href="favicon.ico">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="assets/css/main.css">
-  <link rel="stylesheet" href="assets/css/interface.css">
-  <link rel="stylesheet" href="assets/css/project-page.css">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261129-4">
+  <link rel="stylesheet" href="assets/css/interface.css?v=20261129-4">
+  <link rel="stylesheet" href="assets/css/project-page.css?v=20261129-4">
 </head>
 <body class="project-page">
   <a class="skip-link" href="projetos/garimpei/#main-content">Pular para o conteúdo</a>
   <header class="site-header" id="topo">
     <div class="container header-shell">
       <a href="./" class="brand" aria-label="Bruno Getten Triches">
-        <img class="brand-logo" data-page-logo src="assets/img/brand/logo-bm-white.webp" alt="" width="132" height="88">
+        <img class="brand-logo" data-page-logo src="assets/img/brand/logo-light.svg" alt="Bruno Getten Triches — Full Stack &amp; Mobile Developer" width="132" height="88">
       </a>
       <div class="header-actions">
         <select data-language aria-label="Idioma">
@@ -48,55 +48,81 @@
   </header>
   <main class="container project-main" id="main-content" tabindex="-1" data-project="garimpei">
 
-      <a class="project-back" href="biblioteca/"><i class="bi bi-arrow-left-circle-fill" aria-hidden="true"></i> Voltar à biblioteca</a>
-      <div class="project-heading">
-        <div>
+      <a class="project-back" href="biblioteca/"><i class="bi bi-grid" aria-hidden="true"></i> Voltar à biblioteca</a>
+      <header class="project-heading">
+        <div class="project-heading-copy">
+          <span class="project-category">Produtos</span>
           <h1>Garimpei — curadoria de moda, listas e gestão de catálogo</h1>
           <p>Plataforma de curadoria de moda e peças únicas com catálogo, favoritos, listas compartilháveis, avaliações, contato direto e painel administrativo orientado por interesse.</p>
           <ul class="project-stack"><li>Next.js 16</li><li>React 19 + TypeScript</li><li>PostgreSQL / Neon</li><li>Drizzle ORM</li><li>Vercel Blob</li></ul>
-          <a class="project-visit" href="https://garimpei-peach.vercel.app/" data-track="project_external_click" data-content-id="garimpei">Acessar projeto <i class="bi bi-arrow-up-right-circle-fill" aria-hidden="true"></i></a>
+          <div class="project-actions"><a class="project-visit" href="https://garimpei-peach.vercel.app/" data-track="project_external_click" data-content-id="garimpei"><i class="bi bi-window" aria-hidden="true"></i> Acessar projeto</a></div>
         </div>
         <a class="project-cover" href="assets/img/portfolio/garimpei.webp" data-gallery-index="0" aria-label="Abrir imagem 1">
-        <img src="assets/img/portfolio/garimpei.webp" alt="" decoding="async">
+        <img src="assets/img/portfolio/garimpei.webp" alt="Garimpei — curadoria de moda, listas e gestão de catálogo — Imagem 1" decoding="async">
+        <span class="project-cover-hint"><i class="bi bi-zoom-in" aria-hidden="true"></i> Ampliar imagem</span>
       </a>
-      </div>
+      </header>
       <nav class="project-sections" aria-label="Seções do projeto">
         <a href="projetos/garimpei/#overview"><i class="bi bi-file-earmark-text-fill" aria-hidden="true"></i> Visão geral</a><a href="projetos/garimpei/#images"><i class="bi bi-image-fill" aria-hidden="true"></i> Imagens</a><a href="projetos/garimpei/#technical"><i class="bi bi-gear-fill" aria-hidden="true"></i> Técnico</a>
       </nav>
-      <section class="project-section" aria-labelledby="overview">
+      <section class="project-section project-overview" aria-labelledby="overview">
         <h2 id="overview">Visão geral</h2>
+        <div class="project-section-copy">
         <p>Garimpei foi construído para um fluxo de compra por curadoria e conversa, sem simular um checkout que não existe. O visitante explora novidades, categorias, ofertas e peças em destaque, aplica filtros detalhados e consulta fotos, medidas, estado, tamanhos e preço. Usuários autenticados podem favoritar peças, organizar múltiplas listas, compartilhar listas públicas e enviar avaliações. No administrativo, catálogo, descontos, aparência, usuários, avaliações e indicadores de interesse ficam concentrados em um painel próprio.</p>
-        <h3>Funcionalidades para o usuário</h3><ul><li>Home editorial com novidades, categorias, ofertas, peças em destaque e avaliações publicadas</li><li>Catálogo com busca, categoria, tag, tamanho, estado, cor, faixa de preço, descontos e ordenação</li><li>Página da peça com galeria, condição, tamanhos, medidas, material, código, tags, preço final e itens relacionados</li><li>Favoritos e múltiplas listas por usuário, com opção de tornar uma lista pública e compartilhável</li><li>Contato direto por WhatsApp e e-mail usando mensagens contextuais com dados e link da peça</li><li>Estados reservado e vendido tratados explicitamente, com configuração para manter itens vendidos visíveis</li><li>Avaliações de usuários com fila de moderação antes da publicação no site</li><li>Descontos por peça e descontos em massa por categoria, com cálculo centralizado do preço final</li><li>Dashboard administrativo com visualizações, contatos iniciados, favoritos, avaliações pendentes e ranking de interesse</li><li>Personalização de marca, cores, hero, contatos e conteúdo principal sem alterar o código da aplicação</li></ul>
-        
+        <h3>Funcionalidades para o usuário</h3><ul class="project-features"><li>Home editorial com novidades, categorias, ofertas, peças em destaque e avaliações publicadas</li><li>Catálogo com busca, categoria, tag, tamanho, estado, cor, faixa de preço, descontos e ordenação</li><li>Página da peça com galeria, condição, tamanhos, medidas, material, código, tags, preço final e itens relacionados</li><li>Favoritos e múltiplas listas por usuário, com opção de tornar uma lista pública e compartilhável</li><li>Contato direto por WhatsApp e e-mail usando mensagens contextuais com dados e link da peça</li><li>Estados reservado e vendido tratados explicitamente, com configuração para manter itens vendidos visíveis</li><li>Avaliações de usuários com fila de moderação antes da publicação no site</li><li>Descontos por peça e descontos em massa por categoria, com cálculo centralizado do preço final</li><li>Dashboard administrativo com visualizações, contatos iniciados, favoritos, avaliações pendentes e ranking de interesse</li><li>Personalização de marca, cores, hero, contatos e conteúdo principal sem alterar o código da aplicação</li></ul>
+
+        </div>
       </section>
       <section class="project-section" aria-labelledby="images">
         <h2 id="images">Imagens</h2>
-        <div class="project-screenshots"><a class="project-shot" href="assets/img/portfolio/garimpei.webp" data-gallery-index="0" aria-label="Abrir imagem 1">
-        <img src="assets/img/portfolio/garimpei.webp" alt="" decoding="async">
+        <div class="project-gallery" role="region" aria-label="Imagens" aria-roledescription="carrossel">
+          <div class="project-gallery-toolbar">
+            <p>Explore as telas do projeto. Clique na imagem para ampliar.</p>
+            <div class="project-gallery-controls">
+              <button type="button" data-gallery-prev aria-label="Imagem anterior" aria-controls="project-screenshots" hidden><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+              <span data-gallery-count role="status" aria-live="polite" aria-atomic="true">Imagem 1 / 10</span>
+              <button type="button" data-gallery-next aria-label="Próxima imagem" aria-controls="project-screenshots" hidden><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            </div>
+          </div>
+          <div class="project-screenshots" id="project-screenshots" tabindex="0" aria-label="Galeria de imagens. Use as setas do teclado para navegar."><a class="project-shot" href="assets/img/portfolio/garimpei.webp" data-gallery-index="0" aria-label="Abrir imagem 1">
+        <img src="assets/img/portfolio/garimpei.webp" alt="Garimpei — curadoria de moda, listas e gestão de catálogo — Imagem 1" decoding="async">
+
       </a><a class="project-shot" href="assets/img/portfolio/garimpei/garimpei_01.webp" data-gallery-index="1" aria-label="Abrir imagem 2">
-        <img src="assets/img/portfolio/garimpei/garimpei_01.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/garimpei/garimpei_01.webp" alt="Garimpei — curadoria de moda, listas e gestão de catálogo — Imagem 2" decoding="async" loading="lazy">
+
       </a><a class="project-shot" href="assets/img/portfolio/garimpei/garimpei_02.webp" data-gallery-index="2" aria-label="Abrir imagem 3">
-        <img src="assets/img/portfolio/garimpei/garimpei_02.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/garimpei/garimpei_02.webp" alt="Garimpei — curadoria de moda, listas e gestão de catálogo — Imagem 3" decoding="async" loading="lazy">
+
       </a><a class="project-shot" href="assets/img/portfolio/garimpei/garimpei_03.webp" data-gallery-index="3" aria-label="Abrir imagem 4">
-        <img src="assets/img/portfolio/garimpei/garimpei_03.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/garimpei/garimpei_03.webp" alt="Garimpei — curadoria de moda, listas e gestão de catálogo — Imagem 4" decoding="async" loading="lazy">
+
       </a><a class="project-shot" href="assets/img/portfolio/garimpei/garimpei_04.webp" data-gallery-index="4" aria-label="Abrir imagem 5">
-        <img src="assets/img/portfolio/garimpei/garimpei_04.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/garimpei/garimpei_04.webp" alt="Garimpei — curadoria de moda, listas e gestão de catálogo — Imagem 5" decoding="async" loading="lazy">
+
       </a><a class="project-shot" href="assets/img/portfolio/garimpei/garimpei_05.webp" data-gallery-index="5" aria-label="Abrir imagem 6">
-        <img src="assets/img/portfolio/garimpei/garimpei_05.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/garimpei/garimpei_05.webp" alt="Garimpei — curadoria de moda, listas e gestão de catálogo — Imagem 6" decoding="async" loading="lazy">
+
       </a><a class="project-shot" href="assets/img/portfolio/garimpei/garimpei_06.webp" data-gallery-index="6" aria-label="Abrir imagem 7">
-        <img src="assets/img/portfolio/garimpei/garimpei_06.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/garimpei/garimpei_06.webp" alt="Garimpei — curadoria de moda, listas e gestão de catálogo — Imagem 7" decoding="async" loading="lazy">
+
       </a><a class="project-shot" href="assets/img/portfolio/garimpei/garimpei_07.webp" data-gallery-index="7" aria-label="Abrir imagem 8">
-        <img src="assets/img/portfolio/garimpei/garimpei_07.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/garimpei/garimpei_07.webp" alt="Garimpei — curadoria de moda, listas e gestão de catálogo — Imagem 8" decoding="async" loading="lazy">
+
       </a><a class="project-shot" href="assets/img/portfolio/garimpei/garimpei_08.webp" data-gallery-index="8" aria-label="Abrir imagem 9">
-        <img src="assets/img/portfolio/garimpei/garimpei_08.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/garimpei/garimpei_08.webp" alt="Garimpei — curadoria de moda, listas e gestão de catálogo — Imagem 9" decoding="async" loading="lazy">
+
       </a><a class="project-shot" href="assets/img/portfolio/garimpei/garimpei_09.webp" data-gallery-index="9" aria-label="Abrir imagem 10">
-        <img src="assets/img/portfolio/garimpei/garimpei_09.webp" alt="" decoding="async" loading="lazy">
+        <img src="assets/img/portfolio/garimpei/garimpei_09.webp" alt="Garimpei — curadoria de moda, listas e gestão de catálogo — Imagem 10" decoding="async" loading="lazy">
+
       </a></div>
+          <div class="project-thumbnails" aria-label="Selecionar imagem" hidden><button type="button" data-gallery-select="0" aria-label="Imagem 1" aria-controls="project-screenshots" aria-current="true"><img src="assets/img/portfolio/garimpei.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="1" aria-label="Imagem 2" aria-controls="project-screenshots"><img src="assets/img/portfolio/garimpei/garimpei_01.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="2" aria-label="Imagem 3" aria-controls="project-screenshots"><img src="assets/img/portfolio/garimpei/garimpei_02.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="3" aria-label="Imagem 4" aria-controls="project-screenshots"><img src="assets/img/portfolio/garimpei/garimpei_03.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="4" aria-label="Imagem 5" aria-controls="project-screenshots"><img src="assets/img/portfolio/garimpei/garimpei_04.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="5" aria-label="Imagem 6" aria-controls="project-screenshots"><img src="assets/img/portfolio/garimpei/garimpei_05.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="6" aria-label="Imagem 7" aria-controls="project-screenshots"><img src="assets/img/portfolio/garimpei/garimpei_06.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="7" aria-label="Imagem 8" aria-controls="project-screenshots"><img src="assets/img/portfolio/garimpei/garimpei_07.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="8" aria-label="Imagem 9" aria-controls="project-screenshots"><img src="assets/img/portfolio/garimpei/garimpei_08.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-gallery-select="9" aria-label="Imagem 10" aria-controls="project-screenshots"><img src="assets/img/portfolio/garimpei/garimpei_09.webp" alt="" loading="lazy" decoding="async"></button></div>
+        </div>
       </section>
-      <section class="project-section" aria-labelledby="technical">
+      <section class="project-section project-technical" aria-labelledby="technical">
         <h2 id="technical">Técnico</h2>
-        <h3>Decisões de arquitetura</h3><dl><dt>Arquitetura</dt><dd>Next.js 16 com App Router, React Server Components e Server Actions organiza catálogo público, conta do usuário, administração e APIs em uma única aplicação TypeScript.</dd><dt>Persistência</dt><dd>PostgreSQL no Neon armazena usuários, sessões, categorias, tags, peças, imagens, favoritos, listas, avaliações, descontos, eventos, configurações e trilha de auditoria via Drizzle ORM.</dd><dt>Catálogo e preço</dt><dd>A camada de serviço combina relações de categoria, tags e imagens, aplica filtros e paginação no banco e calcula o desconto final usando a maior condição válida entre desconto da peça e da categoria.</dd><dt>Conta e compartilhamento</dt><dd>Cada usuário pode manter favoritos e várias listas privadas ou públicas; páginas públicas de listas são compartilháveis sem expor e-mail ou outros dados privados do proprietário.</dd><dt>Autenticação e autorização</dt><dd>Senhas usam scrypt com salt, sessões são baseadas em tokens aleatórios armazenados como hash e cookies HttpOnly, e o painel exige role administrativa.</dd><dt>Proteções operacionais</dt><dd>Rate limiting persistido reduz abuso em fluxos sensíveis, sessões podem ser revogadas e administradores podem usar impersonação controlada para suporte e validação de contas.</dd><dt>Mídia privada</dt><dd>Vercel Blob privado recebe uploads no servidor; imagens públicas são entregues por uma rota intermediária, mantendo tokens e credenciais fora do cliente.</dd><dt>Analytics de intenção</dt><dd>Eventos registram visualização, favorito, compartilhamento, inclusão em lista e contatos por WhatsApp/e-mail para destacar peças que realmente geram interesse.</dd><dt>SEO</dt><dd>Páginas de peças geram metadata, canonical, Open Graph e JSON-LD Product/Offer, além de sitemap e robots para indexação consistente.</dd><dt>Cache e entrega</dt><dd>Dados de navegação, home, catálogo e avaliações usam cache revalidável com tags. O deploy alvo usa Vercel, Node.js 24, Neon e migrations versionadas.</dd></dl>
-        <h3>Tecnologias utilizadas</h3><dl><dt>Next.js 16</dt><dd>Frontend server-rendered, Server Actions, APIs, metadata, cache e rotas públicas/administrativas.</dd><dt>React 19 + TypeScript</dt><dd>Componentização e contratos tipados para catálogo, conta, listas, favoritos e painel.</dd><dt>PostgreSQL / Neon</dt><dd>Persistência remota para usuários, peças, listas, avaliações, descontos e eventos.</dd><dt>Drizzle ORM</dt><dd>Schema relacional tipado, queries e migrations da aplicação.</dd><dt>Vercel Blob</dt><dd>Storage privado para imagens do catálogo e assets configuráveis da marca.</dd><dt>Next.js Cache</dt><dd>unstable_cache e tags de invalidação para equilibrar desempenho e atualização do catálogo.</dd><dt>Node.js Crypto</dt><dd>scrypt, tokens seguros e hash de sessão na autenticação própria.</dd><dt>Zod</dt><dd>Validação estruturada dos dados recebidos pelos fluxos da aplicação.</dd><dt>Vitest</dt><dd>Cobertura de templates de contato, URLs, moeda, slugs e regras públicas de formatação.</dd></dl>
+        <p class="project-section-intro">Tecnologias, decisões de arquitetura e escolhas de implementação reunidas em uma única leitura.</p>
+        <h3>Decisões de arquitetura</h3><dl class="project-specs"><dt>Arquitetura</dt><dd>Next.js 16 com App Router, React Server Components e Server Actions organiza catálogo público, conta do usuário, administração e APIs em uma única aplicação TypeScript.</dd><dt>Persistência</dt><dd>PostgreSQL no Neon armazena usuários, sessões, categorias, tags, peças, imagens, favoritos, listas, avaliações, descontos, eventos, configurações e trilha de auditoria via Drizzle ORM.</dd><dt>Catálogo e preço</dt><dd>A camada de serviço combina relações de categoria, tags e imagens, aplica filtros e paginação no banco e calcula o desconto final usando a maior condição válida entre desconto da peça e da categoria.</dd><dt>Conta e compartilhamento</dt><dd>Cada usuário pode manter favoritos e várias listas privadas ou públicas; páginas públicas de listas são compartilháveis sem expor e-mail ou outros dados privados do proprietário.</dd><dt>Autenticação e autorização</dt><dd>Senhas usam scrypt com salt, sessões são baseadas em tokens aleatórios armazenados como hash e cookies HttpOnly, e o painel exige role administrativa.</dd><dt>Proteções operacionais</dt><dd>Rate limiting persistido reduz abuso em fluxos sensíveis, sessões podem ser revogadas e administradores podem usar impersonação controlada para suporte e validação de contas.</dd><dt>Mídia privada</dt><dd>Vercel Blob privado recebe uploads no servidor; imagens públicas são entregues por uma rota intermediária, mantendo tokens e credenciais fora do cliente.</dd><dt>Analytics de intenção</dt><dd>Eventos registram visualização, favorito, compartilhamento, inclusão em lista e contatos por WhatsApp/e-mail para destacar peças que realmente geram interesse.</dd><dt>SEO</dt><dd>Páginas de peças geram metadata, canonical, Open Graph e JSON-LD Product/Offer, além de sitemap e robots para indexação consistente.</dd><dt>Cache e entrega</dt><dd>Dados de navegação, home, catálogo e avaliações usam cache revalidável com tags. O deploy alvo usa Vercel, Node.js 24, Neon e migrations versionadas.</dd></dl>
+        <h3>Tecnologias utilizadas</h3><dl class="project-technologies"><dt>Next.js 16</dt><dd>Frontend server-rendered, Server Actions, APIs, metadata, cache e rotas públicas/administrativas.</dd><dt>React 19 + TypeScript</dt><dd>Componentização e contratos tipados para catálogo, conta, listas, favoritos e painel.</dd><dt>PostgreSQL / Neon</dt><dd>Persistência remota para usuários, peças, listas, avaliações, descontos e eventos.</dd><dt>Drizzle ORM</dt><dd>Schema relacional tipado, queries e migrations da aplicação.</dd><dt>Vercel Blob</dt><dd>Storage privado para imagens do catálogo e assets configuráveis da marca.</dd><dt>Next.js Cache</dt><dd>unstable_cache e tags de invalidação para equilibrar desempenho e atualização do catálogo.</dd><dt>Node.js Crypto</dt><dd>scrypt, tokens seguros e hash de sessão na autenticação própria.</dd><dt>Zod</dt><dd>Validação estruturada dos dados recebidos pelos fluxos da aplicação.</dd><dt>Vitest</dt><dd>Cobertura de templates de contato, URLs, moeda, slugs e regras públicas de formatação.</dd></dl>
       </section>
       <dialog class="photo-viewer" aria-label="Imagens">
         <div class="photo-toolbar">
@@ -114,13 +140,14 @@
         <div class="photo-stage"><img alt=""><p hidden role="status">Imagem indisponível</p></div>
       </dialog>
   </main>
-  <script defer src="assets/js/data.js"></script>
-  <script defer src="assets/js/analytics.js"></script>
-  <script defer src="assets/js/navigation.js"></script>
-  <script defer src="assets/js/project-deeplinks.js"></script>
-  <script defer src="assets/js/project-content.js"></script>
-  <script defer src="assets/js/pages-common.js"></script>
-  <script defer src="assets/js/project-page.js"></script>
-  <script defer src="assets/js/accessibility.js"></script>
+  <script defer src="assets/js/background.js?v=20261129-4"></script>
+  <script defer src="assets/js/data.js?v=20261129-4"></script>
+  <script defer src="assets/js/analytics.js?v=20261129-4"></script>
+  <script defer src="assets/js/navigation.js?v=20261129-4"></script>
+  <script defer src="assets/js/project-deeplinks.js?v=20261129-4"></script>
+  <script defer src="assets/js/project-content.js?v=20261129-4"></script>
+  <script defer src="assets/js/pages-common.js?v=20261129-4"></script>
+  <script defer src="assets/js/project-page.js?v=20261129-4"></script>
+  <script defer src="assets/js/accessibility.js?v=20261129-4"></script>
 </body>
 </html>

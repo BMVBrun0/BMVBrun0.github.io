@@ -18,7 +18,7 @@ if (!['https:', 'http:'].includes(siteUrl.protocol) || siteUrl.search || siteUrl
 }
 const routes = { 'library.html': 'biblioteca/', 'resume.html': 'carreira/', 'recommendations.html': 'recomendacoes/' };
 const headerPattern = /  <header class="site-header"[\s\S]*?<\/header>/;
-const header = read('index.html').match(headerPattern)[0];
+const header = applyBranding(read('index.html').match(headerPattern)[0]);
 const urls = ['', ...Object.values(routes)];
 
 function emit(file, value) {
@@ -39,12 +39,35 @@ function generated(html, route, base) {
     .replace(/href="#([^"]+)"/g, (_, id) => `href="${route}#${id}"`);
 }
 
+function applyBranding(html) {
+  return html.replace(/<img\b[^>]*class="[^"]*\b(?:brand-logo|hero-panel-logo)\b[^"]*"[^>]*>/g, (tag) => {
+    if (config.branding.logo) tag = tag.replace(/src="[^"]*"/, () => `src="${escape(config.branding.logo)}"`);
+    return tag.replace(/alt="[^"]*"/, () => `alt="${escape(config.branding.logoAlt || config.profile.name)}"`);
+  });
+}
+
+function iconTag() {
+  const icon = config.branding.favicon || 'favicon.svg';
+  const extension = new URL(icon, siteUrl).pathname.split('.').pop().toLowerCase();
+  const type = extension === 'svg' ? 'image/svg+xml' : extension === 'ico' ? 'image/x-icon' : 'image/png';
+  return `<link rel="icon" href="${escape(icon)}" type="${type}">`;
+}
+
 function updateMetadata(html, route) {
   const canonical = html.match(/<link rel="canonical" href="([^"]+)">/)[1];
   const previousBase = canonical.slice(0, canonical.length - route.length);
-  return html.replace(/<head>[\s\S]*?<\/head>/, (head) =>
-    head.replaceAll(previousBase, siteUrl.href)
-  );
+  return applyBranding(html).replace(/<head>[\s\S]*?<\/head>/, (head) => {
+    head = head.replaceAll(previousBase, siteUrl.href).replace(/<link rel="icon"[^>]*>/, () => iconTag());
+    if (config.branding.socialPreview) {
+      const previewUrl = new URL(config.branding.socialPreview, siteUrl);
+      const preview = escape(previewUrl.href);
+      const extension = previewUrl.pathname.split('.').pop().toLowerCase();
+      const imageType = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' }[extension];
+      if (imageType) head = head.replace(/(<meta property="og:image:type" content=")[^"]*(">)/g, (_, prefix, suffix) => prefix + imageType + suffix);
+      head = head.replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*(">)/g, (_, prefix, suffix) => prefix + preview + suffix);
+    }
+    return head;
+  });
 }
 
 emit('index.html', updateMetadata(read('index.html'), ''));
@@ -93,11 +116,11 @@ for (const project of data.projects.filter((item) => !item.hidden)) {
   <meta property="og:image" content="${escape(cover)}">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">${structured}</script>
-  <link rel="icon" href="favicon.ico">
+  ${iconTag()}
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="assets/css/main.css">
-  <link rel="stylesheet" href="assets/css/interface.css">
-  <link rel="stylesheet" href="assets/css/project-page.css">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261129-4">
+  <link rel="stylesheet" href="assets/css/interface.css?v=20261129-4">
+  <link rel="stylesheet" href="assets/css/project-page.css?v=20261129-4">
 </head>
 <body class="project-page">
   <a class="skip-link" href="#main-content">${escape(data.accessibility.skipToContent)}</a>
@@ -105,8 +128,8 @@ ${header.replace('data-main-nav="library"', 'data-main-nav="library" aria-curren
   <main class="container project-main" id="main-content" tabindex="-1" data-project="${slug}">
 ${content.render(project, data, config, route)}
   </main>
-${['data', 'analytics', 'navigation', 'project-deeplinks', 'project-content', 'pages-common', 'project-page', 'accessibility'].map((name) =>
-  `  <script defer src="assets/js/${name}.js"></script>`).join('\n')}
+${['background', 'data', 'analytics', 'navigation', 'project-deeplinks', 'project-content', 'pages-common', 'project-page', 'accessibility'].map((name) =>
+  `  <script defer src="assets/js/${name}.js?v=20261129-4"></script>`).join('\n')}
 </body>
 </html>
 `;

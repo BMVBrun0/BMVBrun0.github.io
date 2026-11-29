@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-label="Símbolo BM violeta"><title>Símbolo BM violeta</title><defs><linearGradient id="face-0" x1="9.042397785550413%" y1="21.321178182447696%" x2="90.9576022144496%" y2="78.6788218175523%"><stop stop-color="#554197"/><stop offset="1" stop-color="#30275f"/></linearGradient>
+<linearGradient id="face-1" x1="50%" y1="0%" x2="50%" y2="100%"><stop stop-color="#3c4097"/><stop offset="1" stop-color="#667fd6"/></linearGradient>
+<linearGradient id="face-2" x1="50%" y1="0%" x2="50%" y2="100%"><stop stop-color="#3d347f"/><stop offset="1" stop-color="#28234f"/></linearGradient>
+<linearGradient id="face-3" x1="21.321178182447696%" y1="9.042397785550413%" x2="78.6788218175523%" y2="90.9576022144496%"><stop stop-color="#b9b3ff"/><stop offset="1" stop-color="#7560cf"/></linearGradient>
+<linearGradient id="face-4" x1="50%" y1="0%" x2="50%" y2="100%"><stop stop-color="#a99cf1"/><stop offset="1" stop-color="#8671d7"/></linearGradient>
+<linearGradient id="face-5" x1="50%" y1="0%" x2="50%" y2="100%"><stop stop-color="#ac9af3"/><stop offset="1" stop-color="#8c76df"/></linearGradient>
+<linearGradient id="face-6" x1="9.042397785550413%" y1="21.321178182447696%" x2="90.9576022144496%" y2="78.6788218175523%"><stop stop-color="#51408c"/><stop offset="1" stop-color="#30285e"/></linearGradient>
+<linearGradient id="face-7" x1="6.698729810778062%" y1="25.000000000000004%" x2="93.30127018922194%" y2="75%"><stop stop-color="#8973d9"/><stop offset="1" stop-color="#4d5abf"/></linearGradient>
+<linearGradient id="face-8" x1="9.042397785550413%" y1="21.321178182447696%" x2="90.9576022144496%" y2="78.6788218175523%"><stop stop-color="#8b77d7"/><stop offset="1" stop-color="#6958b5"/></linearGradient></defs><g transform="translate(58.5 19.5)"><polygon points="148,74 234,119 234,164 148,119" fill="url(#face-0)"/>
+<polygon points="234,119 283,88 283,287 234,262" fill="url(#face-1)"/>
+<polygon points="182,199 230,171 234,164 234,262 203,250 203,347 182,361" fill="url(#face-2)"/>
+<polygon points="113,0 283,88 234,119 148,74 148,119 230,163 230,171 182,199 115,166 97,176 97,9" fill="url(#face-3)"/>
+<polygon points="97,9 113,0 113,167 97,176" fill="url(#face-4)"/>
+<polygon points="0,89 54,116 54,244 0,274" fill="url(#face-5)"/>
+<polygon points="54,199 141,242 141,286 54,244" fill="url(#face-6)"/>
+<polygon points="0,274 54,244 141,286 141,242 182,199 182,361" fill="url(#face-7)"/>
+<polygon points="54,199 115,166 182,199 141,242" fill="url(#face-8)"/></g></svg>

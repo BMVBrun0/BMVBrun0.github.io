@@ -41,9 +41,64 @@
   const close = viewer.querySelector('[data-photo-close]');
   const zoom = viewer.querySelector('[data-photo-zoom]');
   const screenshots = [...root.querySelectorAll('.project-shot')];
+  const track = root.querySelector('.project-screenshots');
+  const thumbs = [...root.querySelectorAll('[data-gallery-select]')];
+  const galleryCount = root.querySelector('[data-gallery-count]');
+  let galleryIndex = 0;
+  let scrollFrame;
   let index = 0;
   let trigger;
   let touchStart;
+
+  function updateGallery(number) {
+    galleryIndex = number;
+    if (galleryCount) galleryCount.textContent = `${data?.projectPage.image || ''} ${number + 1} / ${screenshots.length}`.trim();
+    thumbs.forEach((thumb, i) => {
+      if (i === number) thumb.setAttribute('aria-current', 'true');
+      else thumb.removeAttribute('aria-current');
+    });
+    const selected = thumbs[number];
+    if (selected) {
+      const strip = selected.parentElement;
+      const left = selected.offsetLeft - strip.offsetLeft;
+      if (left < strip.scrollLeft || left + selected.offsetWidth > strip.scrollLeft + strip.clientWidth) {
+        strip.scrollTo({ left: left - (strip.clientWidth - selected.offsetWidth) / 2, behavior: 'instant' });
+      }
+    }
+  }
+
+  function selectImage(number) {
+    if (!track || !screenshots.length) return;
+    const selected = (number + screenshots.length) % screenshots.length;
+    // Native scroll snapping also supports touch and trackpads without intercepting gestures.
+    track.scrollTo({ left: screenshots[selected].offsetLeft - screenshots[0].offsetLeft, behavior: 'instant' });
+    updateGallery(selected);
+  }
+
+  if (track) {
+    const multiple = screenshots.length > 1;
+    root.querySelectorAll('[data-gallery-prev], [data-gallery-next], .project-thumbnails').forEach((control) => { control.hidden = !multiple; });
+    root.querySelector('[data-gallery-prev]')?.addEventListener('click', () => selectImage(galleryIndex - 1));
+    root.querySelector('[data-gallery-next]')?.addEventListener('click', () => selectImage(galleryIndex + 1));
+    thumbs.forEach((thumb, number) => thumb.addEventListener('click', () => selectImage(number)));
+    track.addEventListener('scroll', () => {
+      cancelAnimationFrame(scrollFrame);
+      scrollFrame = requestAnimationFrame(() => {
+        const width = screenshots[0]?.getBoundingClientRect().width || 1;
+        const number = Math.max(0, Math.min(screenshots.length - 1, Math.round(track.scrollLeft / width)));
+        if (number !== galleryIndex) updateGallery(number);
+      });
+    }, { passive: true });
+    track.addEventListener('keydown', (event) => {
+      // Enter on a screenshot continues to open the large viewer.
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const number = event.key === 'Home' ? 0 : event.key === 'End' ? screenshots.length - 1 : galleryIndex + (event.key === 'ArrowLeft' ? -1 : 1);
+      selectImage(number);
+      // Keep focus on the visible image when keyboard navigation starts on an image link.
+      if (event.target.closest('.project-shot')) screenshots[galleryIndex].focus({ preventScroll: true });
+    });
+  }
 
   function setZoom(active) {
     stage.classList.toggle('is-zoomed', active);
@@ -84,6 +139,10 @@
   zoom.addEventListener('click', () => setZoom(!stage.classList.contains('is-zoomed')));
   viewer.addEventListener('close', () => {
     document.body.classList.remove('photo-open');
+    if (trigger?.classList.contains('project-shot')) {
+      selectImage(index);
+      trigger = screenshots[index];
+    }
     trigger?.focus({ preventScroll: true });
   });
   viewer.addEventListener('click', (event) => {

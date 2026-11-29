@@ -1,3 +1,5 @@
+// Configuração do template. Os dados atuais são um exemplo de personalização.
+// Flags: 1 = ativado, 0 = desativado. Preserve as chaves usadas pelos scripts.
 window.portfolioConfig = {
   siteUrl: 'https://bmvbrun0.github.io/',
   profile: {
@@ -8,26 +10,29 @@ window.portfolioConfig = {
     googleAnalyticsId: 'G-DR9CW1GKGN',
     goatCounterUrl: 'https://bmvbrun0.goatcounter.com/count'
   },
+  // Troque os arquivos ou aponte estes caminhos para os assets da sua marca.
   branding: {
-    logo: 'assets/img/brand/logo-bm-white.webp',
+    logo: 'assets/img/brand/logo-light.svg',
     logoAlt: 'Bruno Getten Triches — Full Stack & Mobile Developer',
-    favicon: 'favicon.ico',
+    favicon: 'favicon.svg',
     socialPreview: 'assets/img/brand/social-preview.jpg',
     aboutImage: 'assets/img/about/1.webp',
     aboutImagePosition: '50% 56%'
   },
+  // A paleta da interface é independente das cores desenhadas na sua logo.
   theme: {
     colors: {
-      background: '#0e1018',
-      backgroundSoft: '#131722',
-      backgroundEnd: '#121827',
+      background: '#0d1020',
+      backgroundSoft: '#171c31',
+      backgroundEnd: '#11192d',
       text: '#f5f7fb',
       muted: '#b6bfd1',
-      accent: '#ff3ac8',
-      accentSecondary: '#6b44ff',
-      accentTertiary: '#5cd1ff'
+      accent: '#7560cf',
+      accentSecondary: '#4d5abf',
+      accentTertiary: '#b9b3ff'
     }
   },
+  // Desativar uma seção na Home não remove as rotas das páginas internas.
   features: {
     languageSwitcher: 1,
     hero: 1,
@@ -35,7 +40,7 @@ window.portfolioConfig = {
     profileExplorer: 0,
     impact: 1,
     recruiter: 1,
-    workProfile: 1,
+    workProfile: 1, // Legado: não controla nenhuma seção atual.
     experience: 1,
     services: 0,
     projects: 1,
@@ -54,7 +59,7 @@ window.portfolioConfig = {
     microInteractions: 1,
     ambientDepth: 1,
     spaceNetwork: 1,
-    particleField: 1
+    particleField: 0
   },
   carousel: {
     autoplay: 0,
@@ -87,17 +92,6 @@ window.portfolioConfig = {
       spotlightOpacity: 0.18,
       magneticDistance: 7
     },
-    ambientDepth: {
-      sectionGlow: 0.78,
-      gridOpacity: 0.14,
-      mobileGlow: 0.88,
-      particlesDesktop: 22,
-      particlesMobile: 12,
-      linkDistance: 170,
-      drift: 0.12,
-      glowOpacity: 0.42,
-      lineOpacity: 0.18
-    },
     particleField: {
       moduleUrl: 'https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.min.js',
       particlesDesktop: 260,
@@ -113,72 +107,73 @@ window.portfolioConfig = {
       pointerForce: 0.12,
       maxDevicePixelRatio: 1.35
     },
+    // Rede 2D compartilhada por todas as páginas. Distâncias em pixels CSS.
     spaceNetwork: {
-      moduleUrl: 'https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.min.js',
-      nodesDesktop: 78,
-      nodesMobile: 42,
-      connectionDistance: 2.55,
-      spreadX: 12.5,
-      spreadY: 7.2,
-      spreadZ: 7.5,
-      pointSize: 0.055,
-      lineOpacity: 0.16,
-      pointOpacity: 0.62,
-      drift: 0.16,
-      pointerParallax: 0.32,
-      maxDevicePixelRatio: 1.35
+      nodesDesktop: 54,
+      nodesMobile: 28,
+      connectionDistanceDesktop: 172,
+      connectionDistanceMobile: 128,
+      drift: 12,
+      lineOpacity: 0.18,
+      pointOpacity: 0.46,
+      fpsDesktop: 30,
+      fpsMobile: 20,
+      maxDevicePixelRatio: 1.25
     },
+    // Física da sua logo; logoTexture vazio reutiliza branding.logo.
     physicsShowcase: {
       moduleUrl: 'https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.min.js',
-      displayMode: 'replace',
+      displayMode: 'replace', // replace, blend ou static.
       placement: 'panel-logo',
       colorMode: 'source',
       logoTexture: '',
       cropTransparentPadding: 1,
       alphaThreshold: 40,
-      sampleResolution: 760,
-      particlesDesktop: 10800,
-      particlesMobile: 6800,
-      dustDesktop: 140,
-      dustMobile: 60,
+      sampleResolution: 560,
+      particlesDesktop: 6000,
+      particlesMobile: 3000,
+      dustDesktop: 32,
+      dustMobile: 12,
       logoWidth: 5.65,
-      logoDepth: 0.44,
-      depthLayers: 7,
+      logoDepth: 0.08,
+      maxDisplacement: 0.3,
+      depthLayers: 3,
       particleShape: 'pixel',
       pointSizeDesktop: 0.019,
       pointSizeMobile: 0.022,
-      particleOpacity: 0.96,
-      colorBoost: 1.48,
+      particleOpacity: 0.86,
+      colorBoost: 1.05,
       blendMode: 'normal',
-      initialScatter: 0.065,
+      initialScatter: 0.008,
+      idleWave: 0.035,
       baseTiltX: -0.004,
       baseTiltY: 0.006,
       baseTiltZ: 0,
-      tiltAmountX: 0.008,
-      tiltAmountY: 0.015,
-      tiltAmountZ: 0.004,
-      coreOpacityDesktop: 0,
-      coreOpacityMobile: 0,
-      depthGlowOpacity: 0.018,
-      ghostOpacityDesktop: 0.018,
-      ghostOpacityMobile: 0.016,
-      interactionRadius: 1.65,
-      attraction: 0.036,
-      pointerForce: 0.11,
-      pulseForce: 0.32,
-      damping: 0.905,
-      maxDevicePixelRatio: 1.5
+      tiltAmountX: 0.025,
+      tiltAmountY: 0.055,
+      tiltAmountZ: 0.009,
+      coreOpacityDesktop: 0.05, // 0 = sem base sólida; 1 = base totalmente opaca.
+      coreOpacityMobile: 0.55,
+      depthGlowOpacity: 0,
+      ghostOpacityDesktop: 0,
+      ghostOpacityMobile: 0,
+      interactionRadius: 1.1,
+      attraction: 0.075,
+      pointerForce: 0.065,
+      pulseForce: 0.2,
+      damping: 0.87,
+      maxDevicePixelRatio: 1.25
     },
     themePresets: [
       {
         id: 'original',
         colors: {
-          background: '#0e1018',
-          backgroundSoft: '#131722',
-          backgroundEnd: '#121827',
-          accent: '#ff3ac8',
-          accentSecondary: '#6b44ff',
-          accentTertiary: '#5cd1ff'
+          background: '#0d1020',
+          backgroundSoft: '#171c31',
+          backgroundEnd: '#11192d',
+          accent: '#7560cf',
+          accentSecondary: '#4d5abf',
+          accentTertiary: '#b9b3ff'
         }
       },
       {
@@ -224,9 +219,9 @@ window.portfolioConfig = {
     'es': 'assets/docs/curriculo-en-2026.pdf'
   },
   localeFiles: {
-    'pt-BR': 'assets/languages/pt-BR.json',
-    'en': 'assets/languages/en.json',
-    'es': 'assets/languages/es.json'
+    'pt-BR': 'assets/languages/pt-BR.json?v=20261129-2',
+    'en': 'assets/languages/en.json?v=20261129-2',
+    'es': 'assets/languages/es.json?v=20261129-2'
   },
   languageOptions: {
     'pt-BR': { flag: '🇧🇷', label: 'Português (BR)', helper: 'Currículo em português' },

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Portfólio de Bruno Getten Triches — Full Stack &amp; Mobile Developer"><title>Portfólio de Bruno Getten Triches — Full Stack &amp; Mobile Developer</title><defs><linearGradient id="face-0" x1="9.042397785550413%" y1="21.321178182447696%" x2="90.9576022144496%" y2="78.6788218175523%"><stop stop-color="#554197"/><stop offset="1" stop-color="#30275f"/></linearGradient>
+<linearGradient id="face-1" x1="50%" y1="0%" x2="50%" y2="100%"><stop stop-color="#3c4097"/><stop offset="1" stop-color="#667fd6"/></linearGradient>
+<linearGradient id="face-2" x1="50%" y1="0%" x2="50%" y2="100%"><stop stop-color="#3d347f"/><stop offset="1" stop-color="#28234f"/></linearGradient>
+<linearGradient id="face-3" x1="21.321178182447696%" y1="9.042397785550413%" x2="78.6788218175523%" y2="90.9576022144496%"><stop stop-color="#b9b3ff"/><stop offset="1" stop-color="#7560cf"/></linearGradient>
+<linearGradient id="face-4" x1="50%" y1="0%" x2="50%" y2="100%"><stop stop-color="#a99cf1"/><stop offset="1" stop-color="#8671d7"/></linearGradient>
+<linearGradient id="face-5" x1="50%" y1="0%" x2="50%" y2="100%"><stop stop-color="#ac9af3"/><stop offset="1" stop-color="#8c76df"/></linearGradient>
+<linearGradient id="face-6" x1="9.042397785550413%" y1="21.321178182447696%" x2="90.9576022144496%" y2="78.6788218175523%"><stop stop-color="#51408c"/><stop offset="1" stop-color="#30285e"/></linearGradient>
+<linearGradient id="face-7" x1="6.698729810778062%" y1="25.000000000000004%" x2="93.30127018922194%" y2="75%"><stop stop-color="#8973d9"/><stop offset="1" stop-color="#4d5abf"/></linearGradient>
+<linearGradient id="face-8" x1="9.042397785550413%" y1="21.321178182447696%" x2="90.9576022144496%" y2="78.6788218175523%"><stop stop-color="#8b77d7"/><stop offset="1" stop-color="#6958b5"/></linearGradient></defs><defs><radialGradient id="ambient"><stop stop-color="#4d5abf" stop-opacity=".17"/><stop offset="1" stop-color="#0d1020" stop-opacity="0"/></radialGradient><linearGradient id="rule"><stop stop-color="#7560cf"/><stop offset="1" stop-color="#4d5abf"/></linearGradient></defs><rect width="1200" height="630" fill="#0d1020"/><ellipse cx="935" cy="330" rx="430" ry="350" fill="url(#ambient)"/><g transform="translate(79 58) scale(.205)"><polygon points="148,74 234,119 234,164 148,119" fill="url(#face-0)"/>
+<polygon points="234,119 283,88 283,287 234,262" fill="url(#face-1)"/>
+<polygon points="182,199 230,171 234,164 234,262 203,250 203,347 182,361" fill="url(#face-2)"/>
+<polygon points="113,0 283,88 234,119 148,74 148,119 230,163 230,171 182,199 115,166 97,176 97,9" fill="url(#face-3)"/>
+<polygon points="97,9 113,0 113,167 97,176" fill="url(#face-4)"/>
+<polygon points="0,89 54,116 54,244 0,274" fill="url(#face-5)"/>
+<polygon points="54,199 141,242 141,286 54,244" fill="url(#face-6)"/>
+<polygon points="0,274 54,244 141,286 141,242 182,199 182,361" fill="url(#face-7)"/>
+<polygon points="54,199 115,166 182,199 141,242" fill="url(#face-8)"/></g><text x="151" y="113" font-family="Times New Roman, Times, serif" font-size="58" fill="#f5f7fb">BM</text><g fill="#f5f7fb" font-family="Arial, Helvetica, sans-serif"><text x="1140" y="80" text-anchor="end" font-size="24" font-weight="600">PORTFÓLIO</text><text x="80" y="247" font-size="86" font-weight="700" letter-spacing="-2">Bruno Getten</text><text x="80" y="344" fill="#b9b3ff" font-size="96" font-weight="700" letter-spacing="-2">Triches</text><text x="83" y="416" font-size="37" font-weight="600">Full Stack &amp; Mobile Developer</text><text x="83" y="545" font-size="26" font-weight="500">bmvbrun0.github.io</text></g><rect x="83" y="493" width="511" height="6" rx="3" fill="url(#rule)"/><g transform="translate(810 172) scale(.785)"><polygon points="148,74 234,119 234,164 148,119" fill="url(#face-0)"/>
+<polygon points="234,119 283,88 283,287 234,262" fill="url(#face-1)"/>
+<polygon points="182,199 230,171 234,164 234,262 203,250 203,347 182,361" fill="url(#face-2)"/>
+<polygon points="113,0 283,88 234,119 148,74 148,119 230,163 230,171 182,199 115,166 97,176 97,9" fill="url(#face-3)"/>
+<polygon points="97,9 113,0 113,167 97,176" fill="url(#face-4)"/>
+<polygon points="0,89 54,116 54,244 0,274" fill="url(#face-5)"/>
+<polygon points="54,199 141,242 141,286 54,244" fill="url(#face-6)"/>
+<polygon points="0,274 54,244 141,286 141,242 182,199 182,361" fill="url(#face-7)"/>
+<polygon points="54,199 115,166 182,199 141,242" fill="url(#face-8)"/></g></svg>

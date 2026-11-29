@@ -2501,7 +2501,13 @@
     "back": "Volver a la biblioteca",
     "open": "Abrir imagen",
     "zoom": "Tamaño original",
-    "original": "Imagen original"
+    "original": "Imagen original",
+    "image": "Imagen",
+    "enlarge": "Ampliar imagen",
+    "carousel": "carrusel",
+    "galleryHint": "Explora las pantallas del proyecto. Haz clic en la imagen para ampliarla.",
+    "galleryNavigation": "Galería de imágenes. Usa las flechas del teclado para navegar.",
+    "chooseImage": "Seleccionar imagen"
   },
   "library": {
     "eyebrow": "ARCHIVO PROFESIONAL · 2026",

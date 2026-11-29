@@ -187,3 +187,13 @@ html:not(.experience-ambient-disabled) .site-header.experience-ambient-surface::
 }
 
 .library-search .bi { color: var(--muted); }
+
+/* One lightweight backdrop shared by the home, catalog and project pages. */
+.page-network-background { position: fixed; inset: 0; width: 100%; height: 100dvh; z-index: 0; pointer-events: none; opacity: .7; }
+body > main, body > .site-footer { position: relative; z-index: 1; }
+.page-network-background.is-paused { opacity: .25; }
+.hero-section .hero-panel-brand::before,
+.hero-section .hero-panel-brand::after { display: none; }
+.hero-section .hero-panel-brand { border-radius: 0; overflow: visible; }
+.hero-section .experience-physics-stage,
+.hero-section .hero-panel-brand--replace .experience-physics-stage { filter: none; opacity: 1; mask-image: none; -webkit-mask-image: none; }

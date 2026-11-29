@@ -718,7 +718,7 @@
   }
 
   async function initPhysicsShowcase() {
-    if (!isFeatureEnabled('physicsShowcase')) return;
+    if (!isFeatureEnabled('physicsShowcase') || navigator.connection?.saveData) return;
     const hero = q('.hero-section');
     const panel = q('.hero-panel');
     const logo = q('.hero-panel-logo');
@@ -750,6 +750,8 @@
       await setupPhysicsScene(THREE, hero, panel, brand, stage, logo);
     } catch (error) {
       stage.classList.add('is-unavailable');
+      brand.classList.remove('hero-panel-brand--replace', 'hero-panel-brand--blend');
+      brand.classList.add('hero-panel-brand--static');
       console.warn(
         '[portfolio] Three.js showcase unavailable; portfolio content remains fully functional.',
         error
@@ -769,12 +771,12 @@
     const renderer = new THREE.WebGLRenderer({
       alpha: true,
       antialias: true,
-      powerPreference: 'high-performance'
+      powerPreference: 'low-power'
     });
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.setPixelRatio(
-      Math.min(window.devicePixelRatio || 1, Math.max(1, Number(cfg.maxDevicePixelRatio) || 1.5))
+      Math.min(window.devicePixelRatio || 1, Math.max(1, Number(cfg.maxDevicePixelRatio) || 1.25))
     );
     stage.appendChild(renderer.domElement);
 
@@ -782,7 +784,7 @@
       (cfg.logoTexture && String(cfg.logoTexture).trim()) ||
       config.branding?.logo ||
       logo?.getAttribute('src') ||
-      'assets/img/brand/logo-bm-white.webp';
+      'assets/img/brand/logo-light.svg';
     const source = await new Promise((resolve, reject) => {
       const image = new Image();
       image.decoding = 'async';
@@ -881,6 +883,9 @@
     const colors = new Float32Array(count * 3);
     const sourceColors = new Float32Array(count * 3);
     const pointScales = new Float32Array(count);
+    // Coherent bands give the resting mark a gentle ripple without random noise.
+    const waveBands = new Uint8Array(count);
+    const waveOffsets = new Float32Array(32);
 
     const candidateStep = candidates.length / count;
     for (let i = 0; i < count; i += 1) {
@@ -889,6 +894,7 @@
         Math.floor(i * candidateStep + (((i * 37) % 17) / 17) * Math.max(1, candidateStep - 1))
       );
       const [px, py, alpha, sourceR, sourceG, sourceB] = candidates[pickIndex];
+      waveBands[i] = Math.min(31, Math.floor(px / sampleWidth * 32));
       const layerIndex = i % depthLayers;
       const tx = (px / (sampleWidth - 1) - 0.5) * logoWidth;
       const ty = -(py / (sampleHeight - 1) - 0.5) * logoHeight;
@@ -989,6 +995,7 @@
       0,
       1
     );
+    let coreMaterial = null;
     if (coreOpacity > 0) {
       const core = new THREE.Mesh(
         new THREE.PlaneGeometry(logoWidth, logoHeight),
@@ -1001,6 +1008,7 @@
           side: THREE.DoubleSide
         })
       );
+      coreMaterial = core.material;
       core.position.z = -logoDepth * 0.18;
       group.add(core);
     }
@@ -1087,7 +1095,9 @@
       pulse = 0,
       frame = 0,
       visible = true,
-      lastTime = performance.now();
+      lastTime = performance.now(),
+      lastRender = 0,
+      unsettled = true;
 
     function syncColors() {
       const palette = [
@@ -1146,6 +1156,7 @@
       pointerLocal.copy(pointerWorld);
       group.worldToLocal(pointerLocal);
       pointerActive = true;
+      unsettled = true;
     }
 
     function renderStatic() {
@@ -1159,15 +1170,29 @@
     function tick(now) {
       frame = 0;
       if (!runtime.physicsEnabled || document.hidden || !visible) return;
-      const dt = Math.min(2, Math.max(0.45, (now - lastTime) / 16.667));
+      // Limit idle rendering to 30 fps, while interaction remains responsive.
+      if (now - lastRender < (pointerActive ? 1000 / 60 : 1000 / 30) - 1) {
+        frame = requestAnimationFrame(tick);
+        return;
+      }
+      lastRender = now;
+      const dt = Math.min(2, Math.max(0.25, (now - lastTime) / 16.667));
       lastTime = now;
       const attraction = (Number(cfg.attraction) || 0.036) * runtime.motionStrength,
         pointerForce = (Number(cfg.pointerForce) || 0.11) * runtime.motionStrength,
         pulseForce = (Number(cfg.pulseForce) || 0.32) * runtime.motionStrength,
         damping = clamp(Number(cfg.damping) || 0.905, 0.84, 0.985),
-        radius = Math.max(1, Number(cfg.interactionRadius) || 1.65);
+        radius = Math.max(0.2, Number(cfg.interactionRadius) || 0.7),
+        maxDisplacement = Math.max(0.01, Number(cfg.maxDisplacement) || 0.085);
       if (!reducedMotionQuery.matches) {
-        for (let i = 0; i < count; i += 1) {
+        const decay = Math.pow(damping, dt);
+        const idleWave = Math.max(0, Number(cfg.idleWave) || 0) * runtime.motionStrength;
+        for (let band = 0; band < waveOffsets.length; band += 1) {
+          waveOffsets[band] = Math.sin(now * 0.0016 + band * .24) * idleWave;
+        }
+        const moving = unsettled || pointerActive || idleWave > 0;
+        let maxMotion = 0, pointerInfluence = 0;
+        if (moving) for (let i = 0; i < count; i += 1) {
           const j = i * 3;
           let x = positions[j],
             y = positions[j + 1],
@@ -1176,8 +1201,9 @@
             vy = velocities[j + 1],
             vz = velocities[j + 2];
           vx += (targets[j] - x) * attraction * dt;
-          vy += (targets[j + 1] - y) * attraction * dt;
-          vz += (targets[j + 2] - z) * attraction * dt;
+          const wave = waveOffsets[waveBands[i]];
+          vy += (targets[j + 1] + wave - y) * attraction * dt;
+          vz += (targets[j + 2] + wave * .6 - z) * attraction * dt;
           if (pointerActive) {
             const dx = x - pointerLocal.x,
               dy = y - pointerLocal.y,
@@ -1186,23 +1212,37 @@
             if (dist < radius) {
               const falloff = 1 - dist / radius,
                 force = (pointerForce * falloff + pulse * pulseForce * falloff) * dt;
+              pointerInfluence = Math.max(pointerInfluence, falloff);
               vx += (dx / dist) * force;
               vy += (dy / dist) * force;
               vz += (dz / dist) * force;
             }
           }
-          vx *= damping;
-          vy *= damping;
-          vz *= damping;
-          positions[j] = x + vx * dt;
-          positions[j + 1] = y + vy * dt;
-          positions[j + 2] = z + vz * dt;
+          vx *= decay;
+          vy *= decay;
+          vz *= decay;
+          const nx = x + vx * dt, ny = y + vy * dt, nz = z + vz * dt;
+          const dx = nx - targets[j], dy = ny - targets[j + 1], dz = nz - targets[j + 2];
+          const displacement = Math.hypot(dx, dy, dz);
+          const limit = displacement > maxDisplacement ? maxDisplacement / displacement : 1;
+          positions[j] = targets[j] + dx * limit;
+          positions[j + 1] = targets[j + 1] + dy * limit;
+          positions[j + 2] = targets[j + 2] + dz * limit;
+          if (limit < 1) { vx *= .3; vy *= .3; vz *= .3; }
+          maxMotion = Math.max(maxMotion, Math.abs(vx), Math.abs(vy), Math.abs(vz), displacement);
           velocities[j] = vx;
           velocities[j + 1] = vy;
           velocities[j + 2] = vz;
         }
-        geometry.attributes.position.needsUpdate = true;
-        pulse *= 0.91;
+        if (moving) geometry.attributes.position.needsUpdate = true;
+        if (coreMaterial) {
+          // Reveal the particles during interaction, then restore the readable base.
+          const opacity = coreOpacity * (1 - pointerInfluence * .78);
+          coreMaterial.opacity += (opacity - coreMaterial.opacity) * Math.min(1, .12 * dt);
+        }
+        group.position.y = Math.sin(now * .00085) * idleWave;
+        unsettled = pointerActive || maxMotion > 0.0001;
+        pulse *= Math.pow(0.85, dt);
         group.rotation.y =
           (Number(cfg.baseTiltY) || 0.006) + Math.sin(now * 0.00042) * (Number(cfg.tiltAmountY) || 0.015);
         group.rotation.x =
@@ -1224,6 +1264,8 @@
       }
       if (!frame) {
         lastTime = performance.now();
+        lastRender = 0;
+        unsettled = true;
         frame = requestAnimationFrame(tick);
       }
     }
@@ -1278,201 +1320,10 @@
     syncPhysicsAnimation();
   }
 
-  async function initSpaceNetwork() {
-    if (!isFeatureEnabled('spaceNetwork')) return;
-    const cfg = experienceConfig.spaceNetwork || {};
-    const stage = document.createElement('div');
-    stage.className = 'experience-space-network';
-    stage.setAttribute('aria-hidden', 'true');
-    document.body.prepend(stage);
-    try {
-      const moduleUrl =
-        cfg.moduleUrl ||
-        experienceConfig.physicsShowcase?.moduleUrl ||
-        'https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.min.js';
-      const THREE = await import(moduleUrl);
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 100);
-      camera.position.z = 10;
-      const renderer = new THREE.WebGLRenderer({
-        alpha: true,
-        antialias: true,
-        powerPreference: 'high-performance'
-      });
-      renderer.setClearColor(0x000000, 0);
-      renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.setPixelRatio(
-        Math.min(window.devicePixelRatio || 1, Math.max(1, Number(cfg.maxDevicePixelRatio) || 1.35))
-      );
-      stage.appendChild(renderer.domElement);
-
-      const mobile = window.matchMedia('(max-width: 760px)').matches;
-      const count = Math.max(24, mobile ? Number(cfg.nodesMobile) || 42 : Number(cfg.nodesDesktop) || 78);
-      const spreadX = Number(cfg.spreadX) || 12.5,
-        spreadY = Number(cfg.spreadY) || 7.2,
-        spreadZ = Number(cfg.spreadZ) || 7.5;
-      const base = new Float32Array(count * 3),
-        positions = new Float32Array(count * 3),
-        colors = new Float32Array(count * 3);
-      for (let i = 0; i < count; i += 1) {
-        const j = i * 3,
-          phi = i * 2.3999632297;
-        const band = ((i * 37) % 101) / 100;
-        base[j] = Math.cos(phi) * spreadX * (0.2 + band * 0.8);
-        base[j + 1] = Math.sin(phi * 1.17) * spreadY * (0.24 + (((i * 19) % 97) / 96) * 0.76);
-        base[j + 2] = -spreadZ * 0.55 + (((i * 53) % 103) / 102) * spreadZ;
-        positions[j] = base[j];
-        positions[j + 1] = base[j + 1];
-        positions[j + 2] = base[j + 2];
-      }
-      const pointGeometry = new THREE.BufferGeometry();
-      pointGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      pointGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-      const points = new THREE.Points(
-        pointGeometry,
-        new THREE.PointsMaterial({
-          size: Number(cfg.pointSize) || 0.055,
-          vertexColors: true,
-          transparent: true,
-          opacity: Number(cfg.pointOpacity) || 0.62,
-          depthWrite: false,
-          blending: THREE.AdditiveBlending,
-          sizeAttenuation: true
-        })
-      );
-      scene.add(points);
-      const lineGeometry = new THREE.BufferGeometry();
-      const maxSegments = count * 8;
-      const linePositions = new Float32Array(maxSegments * 6),
-        lineColors = new Float32Array(maxSegments * 6);
-      lineGeometry.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
-      lineGeometry.setAttribute('color', new THREE.BufferAttribute(lineColors, 3));
-      lineGeometry.setDrawRange(0, 0);
-      const lines = new THREE.LineSegments(
-        lineGeometry,
-        new THREE.LineBasicMaterial({
-          vertexColors: true,
-          transparent: true,
-          opacity: Number(cfg.lineOpacity) || 0.16,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false
-        })
-      );
-      scene.add(lines);
-      const pointer = { x: 0, y: 0 },
-        targetPointer = { x: 0, y: 0 };
-      let frame = 0,
-        last = performance.now();
-      function syncColors() {
-        const palette = [
-          readCssVariable('--accent'),
-          readCssVariable('--accent-2'),
-          readCssVariable('--accent-3')
-        ].map((hex) => new THREE.Color(hex || '#fff'));
-        for (let i = 0; i < count; i += 1) {
-          const c = palette[i % palette.length],
-            j = i * 3;
-          colors[j] = c.r;
-          colors[j + 1] = c.g;
-          colors[j + 2] = c.b;
-        }
-        pointGeometry.attributes.color.needsUpdate = true;
-      }
-      function resize() {
-        const w = Math.max(1, innerWidth),
-          h = Math.max(1, innerHeight);
-        renderer.setSize(w, h, false);
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-      }
-      function updateLines() {
-        const limit = Number(cfg.connectionDistance) || 2.55;
-        let segment = 0;
-        for (let a = 0; a < count && segment < maxSegments; a += 1) {
-          const aj = a * 3;
-          for (let b = a + 1; b < count && segment < maxSegments; b += 1) {
-            const bj = b * 3,
-              dx = positions[aj] - positions[bj],
-              dy = positions[aj + 1] - positions[bj + 1],
-              dz = positions[aj + 2] - positions[bj + 2];
-            if (dx * dx + dy * dy + dz * dz > limit * limit) continue;
-            const k = segment * 6;
-            linePositions[k] = positions[aj];
-            linePositions[k + 1] = positions[aj + 1];
-            linePositions[k + 2] = positions[aj + 2];
-            linePositions[k + 3] = positions[bj];
-            linePositions[k + 4] = positions[bj + 1];
-            linePositions[k + 5] = positions[bj + 2];
-            lineColors[k] = colors[aj];
-            lineColors[k + 1] = colors[aj + 1];
-            lineColors[k + 2] = colors[aj + 2];
-            lineColors[k + 3] = colors[bj];
-            lineColors[k + 4] = colors[bj + 1];
-            lineColors[k + 5] = colors[bj + 2];
-            segment += 1;
-          }
-        }
-        lineGeometry.setDrawRange(0, segment * 2);
-        lineGeometry.attributes.position.needsUpdate = true;
-        lineGeometry.attributes.color.needsUpdate = true;
-      }
-      function tick(now) {
-        frame = 0;
-        if (!runtime.networkEnabled || document.hidden) return;
-        const dt = Math.min(2, Math.max(0.4, (now - last) / 16.667));
-        last = now;
-        const drift = (Number(cfg.drift) || 0.16) * runtime.motionStrength;
-        pointer.x += (targetPointer.x - pointer.x) * 0.035 * dt;
-        pointer.y += (targetPointer.y - pointer.y) * 0.035 * dt;
-        for (let i = 0; i < count; i += 1) {
-          const j = i * 3,
-            phase = now * 0.00012 * (1 + (i % 5) * 0.08);
-          positions[j] = base[j] + Math.sin(phase + i * 0.73) * drift;
-          positions[j + 1] = base[j + 1] + Math.cos(phase * 0.82 + i * 0.51) * drift;
-          positions[j + 2] = base[j + 2] + Math.sin(phase * 0.64 + i * 0.31) * drift * 0.65;
-        }
-        pointGeometry.attributes.position.needsUpdate = true;
-        updateLines();
-        const parallax = Number(cfg.pointerParallax) || 0.32;
-        scene.rotation.y = pointer.x * parallax * 0.08;
-        scene.rotation.x = -pointer.y * parallax * 0.055;
-        scene.rotation.z = Math.sin(now * 0.00008) * 0.012;
-        renderer.render(scene, camera);
-        frame = requestAnimationFrame(tick);
-      }
-      function start() {
-        if (!runtime.networkEnabled || document.hidden || frame) return;
-        stage.classList.remove('is-paused');
-        last = performance.now();
-        if (reducedMotionQuery.matches) {
-          updateLines();
-          renderer.render(scene, camera);
-          return;
-        }
-        frame = requestAnimationFrame(tick);
-      }
-      function stop() {
-        stage.classList.add('is-paused');
-        if (frame) cancelAnimationFrame(frame);
-        frame = 0;
-      }
-      function onPointer(event) {
-        targetPointer.x = (event.clientX / Math.max(1, innerWidth) - 0.5) * 2;
-        targetPointer.y = (event.clientY / Math.max(1, innerHeight) - 0.5) * 2;
-      }
-      runtime.spaceNetwork = { stage, start, stop, syncColors };
-      resize();
-      syncColors();
-      updateLines();
-      renderer.render(scene, camera);
-      addEventListener('resize', resize, { passive: true });
-      addEventListener('pointermove', onPointer, { passive: true });
-      addEventListener('portfolio:experience-theme-change', syncColors);
-      start();
-    } catch (error) {
-      stage.classList.add('is-unavailable');
-      console.warn('[portfolio] 3D network unavailable.', error);
-    }
+  function initSpaceNetwork() {
+    if (!isFeatureEnabled('spaceNetwork') || !window.PortfolioBackground) return;
+    runtime.spaceNetwork = window.PortfolioBackground.init();
+    syncSpaceNetworkAnimation();
   }
 
   function syncSpaceNetworkAnimation() {
@@ -1800,150 +1651,6 @@
         .filter((surface) => surface.matches('.section'))
         .forEach((surface) => observer.observe(surface));
     } else surfaces.forEach((surface) => surface.classList.add('is-experience-visible'));
-    initAmbientConstellation();
-  }
-
-  function initAmbientConstellation() {
-    const cfg = experienceConfig.ambientDepth || {};
-    const canvas = document.createElement('canvas');
-    canvas.className = 'experience-ambient-orbit';
-    canvas.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(canvas);
-    const context = canvas.getContext('2d');
-    if (!context) return;
-
-    let width = 0,
-      height = 0,
-      frame = 0;
-    const pointer = { x: 0.5, y: 0.5, active: false };
-    let particles = [];
-
-    function makeParticles() {
-      const isMobile = window.matchMedia('(max-width: 760px)').matches;
-      const count = Math.max(
-        8,
-        isMobile ? Number(cfg.particlesMobile) || 12 : Number(cfg.particlesDesktop) || 22
-      );
-      particles = Array.from({ length: count }, (_, index) => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        z: 0.35 + Math.random() * 0.9,
-        vx: (-0.5 + Math.random()) * ((Number(cfg.drift) || 0.12) * 0.65),
-        vy: (-0.5 + Math.random()) * ((Number(cfg.drift) || 0.12) * 0.65),
-        seed: index * 0.17 + Math.random() * 12,
-        radius: 1.4 + Math.random() * 2.8
-      }));
-    }
-
-    function resize() {
-      width = Math.max(1, window.innerWidth);
-      height = Math.max(1, window.innerHeight);
-      canvas.width = Math.round(width * Math.min(window.devicePixelRatio || 1, 1.5));
-      canvas.height = Math.round(height * Math.min(window.devicePixelRatio || 1, 1.5));
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
-      makeParticles();
-    }
-
-    function updatePointer(event) {
-      pointer.x = event.clientX / Math.max(1, width);
-      pointer.y = event.clientY / Math.max(1, height);
-      pointer.active = true;
-    }
-    function stopPointer() {
-      pointer.active = false;
-    }
-
-    function draw(now) {
-      frame = 0;
-      if (!runtime.ambientEnabled || document.hidden) return;
-      context.clearRect(0, 0, width, height);
-      const palette = [
-          readCssVariable('--accent'),
-          readCssVariable('--accent-2'),
-          readCssVariable('--accent-3')
-        ],
-        linkDistance = Math.max(110, Number(cfg.linkDistance) || 170),
-        glowOpacity = clamp(Number(cfg.glowOpacity) || 0.42, 0.1, 0.9),
-        lineOpacity = clamp(Number(cfg.lineOpacity) || 0.18, 0.04, 0.4);
-      for (const particle of particles) {
-        particle.x += particle.vx * particle.z;
-        particle.y += particle.vy * particle.z;
-        particle.x += Math.sin(now * 0.00017 + particle.seed) * 0.08 * particle.z;
-        particle.y += Math.cos(now * 0.00015 + particle.seed) * 0.08 * particle.z;
-        if (pointer.active) {
-          const px = pointer.x * width,
-            py = pointer.y * height,
-            dx = particle.x - px,
-            dy = particle.y - py,
-            dist = Math.sqrt(dx * dx + dy * dy) || 1;
-          if (dist < 140) {
-            const force = (1 - dist / 140) * 0.18;
-            particle.x += (dx / dist) * force * 8;
-            particle.y += (dy / dist) * force * 8;
-          }
-        }
-        if (particle.x < -40) particle.x = width + 40;
-        if (particle.x > width + 40) particle.x = -40;
-        if (particle.y < -40) particle.y = height + 40;
-        if (particle.y > height + 40) particle.y = -40;
-      }
-      for (let i = 0; i < particles.length; i += 1) {
-        const a = particles[i];
-        for (let j = i + 1; j < particles.length; j += 1) {
-          const b = particles[j],
-            dx = a.x - b.x,
-            dy = a.y - b.y,
-            distance = Math.sqrt(dx * dx + dy * dy);
-          if (distance > linkDistance) continue;
-          const alpha = (1 - distance / linkDistance) * lineOpacity * ((a.z + b.z) / 2),
-            gradient = context.createLinearGradient(a.x, a.y, b.x, b.y),
-            alphaHex = Math.round(alpha * 255)
-              .toString(16)
-              .padStart(2, '0');
-          gradient.addColorStop(0, `${palette[i % palette.length]}${alphaHex}`);
-          gradient.addColorStop(1, `${palette[j % palette.length]}${alphaHex}`);
-          context.strokeStyle = gradient;
-          context.lineWidth = 0.8 + ((a.z + b.z) / 2) * 0.8;
-          context.beginPath();
-          context.moveTo(a.x, a.y);
-          context.lineTo(b.x, b.y);
-          context.stroke();
-        }
-      }
-      particles.forEach((particle, index) => {
-        const color = palette[index % palette.length];
-        context.beginPath();
-        context.fillStyle = color;
-        context.globalAlpha = glowOpacity * particle.z;
-        context.shadowBlur = 14 * particle.z;
-        context.shadowColor = color;
-        context.arc(particle.x, particle.y, particle.radius * particle.z, 0, Math.PI * 2);
-        context.fill();
-      });
-      context.globalAlpha = 1;
-      context.shadowBlur = 0;
-      frame = requestAnimationFrame(draw);
-    }
-
-    function start() {
-      canvas.classList.remove('is-paused');
-      if (!frame) frame = requestAnimationFrame(draw);
-    }
-    function stop() {
-      canvas.classList.add('is-paused');
-      if (frame) cancelAnimationFrame(frame);
-      frame = 0;
-    }
-
-    runtime.ambientCanvas = { canvas, start, stop };
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-    window.addEventListener('pointermove', updatePointer, { passive: true });
-    window.addEventListener('pointerleave', stopPointer, { passive: true });
-    window.addEventListener('pointercancel', stopPointer, { passive: true });
-    if (runtime.ambientEnabled) start();
   }
 
   function setLocale(locale, data) {
